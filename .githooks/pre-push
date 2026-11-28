@@ -1,0 +1,10 @@
+#!/bin/sh
+# AgroPilot AI: refuse pushes whose commits contain credentials, keys or .env files.
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+for candidate in python3 python py; do
+  if command -v "$candidate" >/dev/null 2>&1 && "$candidate" -c "import sys" >/dev/null 2>&1; then
+    exec "$candidate" "$REPO_ROOT/scripts/secret_scan.py" --push
+  fi
+done
+echo "secret-scan: Python not found; cannot verify this push is free of credentials." >&2
+exit 1
