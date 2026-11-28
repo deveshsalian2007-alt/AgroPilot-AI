@@ -38,6 +38,9 @@ Statuses: TODO / IN_PROGRESS / BLOCKED / DONE. Do not mark DONE without evidence
 - [x] Add evidence-grounding and output-validation tests.
 - [x] Test English and Tamil output. (Verified with synthetic test fixtures)
 - [ ] Integrate with backend and test failure paths.
+- [x] ML water-screening baseline: Python 3.13 CUDA env verified on RTX 4050; all 431 official hand-labelled Sen1Floods11 pairs downloaded (`0` failures); augmentation ablation complete — `exp1_no_aug` (test `IoU=0.5333`, `Dice=0.6956`) vs `exp2_augmented` (test `IoU=0.5402`, `Dice=0.7015`). Augmented model preferred (`Precision +1.59%`). Next: threshold tuning or longer training (Exp 3).
+- [x] Sentinel-2 data pipeline (2026-11-29): all 431 official-split `S2Hand` chips downloaded and audited (431/431 grid-aligned with S1/labels; L1C TOA, 13 bands); B4/B8 reflectance, nodata + cloud-suspect masking, NaN-safe NDVI, provenance/dates; paired S1+S2 dataset with validity masks; 5-channel U-Net config; controlled training + comparison scripts; 12 tests OK; GPU pass + smoke run verified.
+- [ ] Train `exp3_multimodal_s1s2` and compare with `exp2_augmented` on valid (all / s2_valid / s2_invalid), then test once.
 
 ## Member 4 — Frontend
 - [ ] Confirm frontend framework and run instructions.

@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-11-27
+Last updated: 2026-11-29
 
 ## Verified from the owner's latest VS Code screenshot
 - Top-level folders visible: `agents-devesh/`, `backend-amit/`, `frontend-mehul/`, `geospatial-snehendu/`, `infrastructure-amit/`, `shared/` and `docs/`.
@@ -14,6 +14,7 @@ This verifies visible folder names only. It does not verify source contents, run
 |---|---|---|
 | Repository structure | Present | Based on screenshot |
 | AI implementation | Partial (live Open-Meteo -> pipeline verified) | Schemas, Open-Meteo weather tool (live Vellore verified), hardened validators, normaliser, deterministic EN/TA reporter, orchestrator, smoke test & 20 offline unit tests in `agents-devesh/`; Bedrock & cross-module wiring pending |
+| ML water screening (`agents-devesh/ml/`) | S1 baseline trained; S1+S2 pipeline ready, not trained | S1 U-Net `exp2_augmented` test IoU 0.5402 / Dice 0.7015. S2 (L1C) for all 431 chips downloaded, audited and paired; multimodal training not yet run (2026-11-29) |
 | Backend implementation | Not verified | Inspect source |
 | Frontend implementation | Not verified | Inspect source |
 | Geospatial implementation | Not verified | Inspect source |

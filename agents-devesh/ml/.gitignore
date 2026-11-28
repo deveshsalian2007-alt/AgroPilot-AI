@@ -1,0 +1,7 @@
+# Downloaded Sen1Floods11 imagery (~1.6 GB; re-downloadable via download_dataset.py)
+data/S1Hand/
+data/S2Hand/
+data/LabelHand/
+*.tif.tmp
+# Local PyTorch wheel (multi-GB)
+wheelhouse/
