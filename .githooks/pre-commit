@@ -1,0 +1,11 @@
+#!/bin/sh
+# AgroPilot AI: refuse commits that contain credentials, keys or .env files.
+# Enable once per clone:  git config core.hooksPath .githooks
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+for candidate in python3 python py; do
+  if command -v "$candidate" >/dev/null 2>&1 && "$candidate" -c "import sys" >/dev/null 2>&1; then
+    exec "$candidate" "$REPO_ROOT/scripts/secret_scan.py" --staged
+  fi
+done
+echo "secret-scan: Python not found; cannot verify this commit is free of credentials." >&2
+exit 1

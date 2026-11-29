@@ -251,3 +251,60 @@ dist/
 
 # Logs
 *.log
+
+# ---------------------------------------------------------------------------
+# Credentials — NEVER commit (enforced by .githooks + scripts/secret_scan.py)
+# ---------------------------------------------------------------------------
+*.env
+!*.env.example
+.env.local
+.env.*.local
+.ssh/
+.gnupg/
+credentials.*
+*credentials*.csv
+*accessKeys*.csv
+*accesskeys*.csv
+rootkey.csv
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.ppk
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+!*.pub
+.netrc
+_netrc
+client_secret*.json
+service-account*.json
+secrets.json
+secrets.yaml
+secrets.yml
+secrets.toml
+.secrets
+
+# Infrastructure state/variables can embed secrets
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform/
+.aws-sam/
+cdk.out/
+cdk.context.json
+
+# ---------------------------------------------------------------------------
+# Geospatial data and generated outputs (large, reproducible — keep out of git)
+# ---------------------------------------------------------------------------
+geospatial-snehendu/outputs/
+geospatial-snehendu/data/
+geospatial-snehendu/cache/
+*.SAFE/
+*.jp2
+*.tif
+*.tiff
+*.nc
+*.aux.xml

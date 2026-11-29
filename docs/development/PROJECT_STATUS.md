@@ -16,7 +16,7 @@ This verifies visible folder names only. It does not verify source contents, run
 | AI implementation | Partial (live Open-Meteo -> pipeline verified) | Schemas, Open-Meteo weather tool (live Vellore verified), hardened validators, normaliser, deterministic EN/TA reporter, orchestrator, smoke test & 20 offline unit tests in `agents-devesh/`; Bedrock & cross-module wiring pending |
 | Backend implementation | Not verified | Inspect source |
 | Frontend implementation | Not verified | Inspect source |
-| Geospatial implementation | Not verified | Inspect source |
+| Geospatial implementation | Partial (offline-tested) | `geospatial-snehendu/agropilot_geo`: S2 NDVI, change flags, S1 water screen, maps, contract evidence; 22 synthetic tests pass incl. real agents pipeline; live-data run pending |
 | AWS deployment | Not verified | Inspect resources |
 | API/evidence contract | Draft | Requires team agreement |
 | End-to-end flow | Not verified | Needs integration test |

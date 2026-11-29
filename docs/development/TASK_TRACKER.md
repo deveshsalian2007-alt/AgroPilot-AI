@@ -19,13 +19,15 @@ Statuses: TODO / IN_PROGRESS / BLOCKED / DONE. Do not mark DONE without evidence
 - [ ] Add logging, error handling and budget monitoring.
 
 ## Member 2 — Geospatial
-- [ ] Confirm initial area, crop and date range.
-- [ ] Verify Sentinel-2 observations and data access.
-- [ ] Implement geometry validation and imagery quality checks.
-- [ ] Calculate NDVI with documented aggregation.
-- [ ] Implement historical comparison/anomaly logic.
-- [ ] Evaluate Sentinel-1 potential inundation method.
-- [ ] Return evidence using agreed schema.
+- [ ] Confirm initial area, crop and date range. (PROPOSED: Cauvery delta near Needamangalam, paddy, Aug-Nov 2026; catalogue availability checked 2026-11-28; candidate field still to be confirmed on imagery)
+- [ ] Verify Sentinel-2 observations and data access. (Catalogue queries confirmed scenes exist; pixel reads from a networked machine still pending)
+- [x] Implement geometry validation and imagery quality checks. (`geometry.py`, `evidence.imagery_quality`; tested)
+- [x] Calculate NDVI with documented aggregation. (SCL mask + 20 m cloud buffer, BOA offset, field median/mean; tested)
+- [x] Implement historical comparison/anomaly logic. (`anomaly.py`, `median_diff`, UNUSUAL_DECLINE flag; tested)
+- [ ] Evaluate Sentinel-1 potential inundation method. (Implemented RTC VV threshold + same-orbit change test; needs visual check on a real flooded date)
+- [x] Return evidence using agreed schema. (Validated by the real agents-devesh validator and pipeline in tests)
+- [x] Map outputs for frontend: PNG overlays + Leaflet bounds + GeoTIFFs.
+- [x] Secret-scanning hooks, CI workflow and hardened `.gitignore`.
 
 ## Member 3 — AI and Agents
 - [x] Inspect existing `agents-devesh/` code and dependencies.
@@ -54,5 +56,5 @@ Statuses: TODO / IN_PROGRESS / BLOCKED / DONE. Do not mark DONE without evidence
 - [ ] Weather is included or clearly marked unavailable.
 - [ ] Reporter uses only supplied evidence.
 - [ ] Frontend displays metrics, report and limitations.
-- [ ] No secrets are committed.
+- [ ] No secrets are committed. (Pre-commit/pre-push scanner + CI added 2026-11-28; each member must run `sh scripts/setup_git_hooks.sh`; owner should enable GitHub push protection)
 - [ ] Demo can be repeated reliably.

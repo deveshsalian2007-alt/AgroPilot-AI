@@ -1,0 +1,14 @@
+{
+  "field_id": "demo_field_cauvery_delta_01",
+  "crop": "paddy",
+  "language": "en",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [[
+      [79.4200, 10.7800], [79.4215, 10.7800], [79.4215, 10.7813],
+      [79.4200, 10.7813], [79.4200, 10.7800]
+    ]]
+  },
+  "analysis_period": {"start": "2026-08-01", "end": "2026-11-27"},
+  "_note": "Candidate demo field near Needamangalam (Cauvery delta, Thanjavur-Thiruvarur paddy belt). Coordinates are not yet confirmed as a paddy plot: check them on satellite imagery or redraw the field before the demo."
+}

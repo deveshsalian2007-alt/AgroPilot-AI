@@ -1,11 +1,18 @@
 # Geospatial Integration Proposal — Member 2 (`geospatial-snehendu/`)
 
-Last updated: 2026-11-27  
-Status: **PROPOSAL FOR TEAM AGREEMENT** (aligned with implemented `agents-devesh/` input validator and normaliser)
+Last updated: 2026-11-28  
+Status: **PROPOSAL FOR TEAM AGREEMENT**. Implemented by both `agents-devesh/` (consumer) and `geospatial-snehendu/` (producer, 2026-11-28)
 
 > [!IMPORTANT]
-> `geospatial-snehendu/` currently contains only empty scaffold folders (`anomaly/`, `ndvi/`, `processing/`, `sentinel1/`, `sentinel2/`, `tests/`).  
-> `agents-devesh/` has implemented strict input validation (`validate_raw_evidence`) and normalisation (`normalise_evidence`) expecting the structure below.
+> **Update 2026-11-28 (Member 2):** `geospatial-snehendu/agropilot_geo` now produces this payload via `analyse_field()` (branch `feature/geospatial`). Every scenario in its test suite is passed through the real `validate_raw_evidence()` and `run_agent_pipeline()` from `agents-devesh/` (22 tests, synthetic data). It has not yet been run against live catalogues from a networked machine.
+>
+> Concrete values the engine emits, beyond the shape below:
+> - `ndvi.change.method = "median_diff"` (latest minus earliest usable field-median NDVI). `percent` is `null` when the earliest NDVI is near zero.
+> - `ndvi.observations` lists **usable scenes only**. Cloud-excluded dates are named in `imagery_quality.limitations`.
+> - `imagery_quality.valid_pixel_percent` is the latest usable scene's clear-pixel share (or the best scene's when `CLOUDY`).
+> - `flood_analysis.method = "s1_rtc_vv_threshold_change"` (or `"s1_rtc_vv_threshold"` with no same-orbit reference). `indicator` = fraction (0-1) of valid field pixels flagged as possible new surface water.
+> - Weather is left `UNAVAILABLE`, and the payload adds `field_location` {latitude, longitude} and `date_range` {start, end}. `run_agent_pipeline` already uses these to fetch Open-Meteo.
+> - Extra non-contract outputs (timeline, vegetation flag, map layers, scene metadata) are in `result.details`, not in the evidence.
 
 ---
 

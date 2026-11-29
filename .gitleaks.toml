@@ -1,0 +1,7 @@
+# Gitleaks config used by .github/workflows/secret-scan.yml
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Deliberately fake credentials that exercise scripts/secret_scan.py"
+paths = ['''scripts/test_secret_scan\.py''']
