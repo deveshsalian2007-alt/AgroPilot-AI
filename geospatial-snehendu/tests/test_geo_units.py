@@ -155,3 +155,15 @@ def test_surface_water_screen_requires_change_from_reference(grid, config):
     assert s2["flagged_fraction"] == 0.0 and s2["standing_fraction"] > 0.3
     assert classify(0.05, config) == "LOW" and classify(0.2, config) == "MODERATE"
     assert classify(0.5, config) == "HIGH" and classify(None, config) == "INCONCLUSIVE"
+
+
+def test_vegetation_status_contract_check():
+    from agropilot_geo.evidence import check_evidence
+    base = {"job_id": "x", "imagery_quality": {"status": "USABLE", "valid_pixel_percent": 90.0, "limitations": []},
+            "flood_analysis": {"status": "NOT_ANALYSED", "indicator": None}, "weather": {}, "provenance": {}}
+    two = [{"date": "2026-10-01", "mean": 0.6, "median": 0.6}, {"date": "2026-11-01", "mean": 0.4, "median": 0.4}]
+    assert check_evidence({**base, "ndvi": {"observations": two, "change": None, "vegetation_status": "UNUSUAL_DECLINE"}}) == []
+    assert check_evidence({**base, "ndvi": {"observations": two, "change": None}}) == []  # optional
+    assert check_evidence({**base, "ndvi": {"observations": two, "vegetation_status": "DYING"}})
+    assert check_evidence({**base, "ndvi": {"observations": two[:1], "vegetation_status": "STABLE"}})
+    assert check_evidence({**base, "ndvi": {"observations": two, "vegetation_status": "INSUFFICIENT_DATA"}})

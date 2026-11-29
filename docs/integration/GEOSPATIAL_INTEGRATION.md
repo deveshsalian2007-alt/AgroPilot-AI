@@ -12,7 +12,14 @@ Status: **PROPOSAL FOR TEAM AGREEMENT**. Implemented by both `agents-devesh/` (c
 > - `imagery_quality.valid_pixel_percent` is the latest usable scene's clear-pixel share (or the best scene's when `CLOUDY`).
 > - `flood_analysis.method = "s1_rtc_vv_threshold_change"` (or `"s1_rtc_vv_threshold"` with no same-orbit reference). `indicator` = fraction (0-1) of valid field pixels flagged as possible new surface water.
 > - Weather is left `UNAVAILABLE`, and the payload adds `field_location` {latitude, longitude} and `date_range` {start, end}. `run_agent_pipeline` already uses these to fetch Open-Meteo.
-> - Extra non-contract outputs (timeline, vegetation flag, map layers, scene metadata) are in `result.details`, not in the evidence.
+> - Extra non-contract outputs (timeline, map layers, scene metadata) are in `result.details`, not in the evidence.
+>
+> **Proposed optional field, agreed in principle with Devesh on 2026-11-29. The agents-devesh validator and normaliser update is still pending:**
+> - `ndvi.vegetation_status`: one of `"UNUSUAL_DECLINE"`, `"STABLE"`, `"INCREASE"`, `"INSUFFICIENT_DATA"`. It may be absent (older producers).
+> - It compares the **last two** usable observations (`ndvi.observations[-2]` vs `[-1]`), unlike `ndvi.change`, which is earliest vs latest. A report can therefore show "declined" while `change.absolute` is positive over the whole period. A report should cite the two observation medians as the basis.
+> - `UNUSUAL_DECLINE`: the latest median is at least 0.10 below the previous one, **or** at least 25% of jointly clear pixels dropped by 0.15 or more. `INCREASE`: the latest median is at least 0.10 above the previous one. Otherwise `STABLE`.
+> - Validation: must be one of the four values when present. It is `INSUFFICIENT_DATA` exactly when fewer than two observations are present.
+> - It is an inspection prompt, not a diagnosis. In paddy, a decline can also mean harvest, flooding or residual haze.
 
 ---
 
