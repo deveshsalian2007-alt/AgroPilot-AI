@@ -37,7 +37,7 @@ def build_evidence(job_id: str, crop: str, latitude: float, longitude: float) ->
             forecast_days=5, timeout_seconds=5.0, fetcher=weather_fetcher,
         )
         evidence["weather"] = weather.to_dict()
-                # The fixture's fake weather source is replaced by real weather, so drop it.
+        # The fixture's fake weather source is replaced by real weather, so drop it.
         sources = [s for s in evidence["provenance"].get("sources", [])
                    if s != "synthetic-open-meteo"]
         if weather.status.value != "UNAVAILABLE" and "open-meteo" not in sources:
