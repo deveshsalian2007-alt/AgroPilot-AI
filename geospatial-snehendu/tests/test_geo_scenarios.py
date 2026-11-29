@@ -58,6 +58,7 @@ def test_scenario_normal_field(s2, s1, grid, config, agents, tmp_path):
     assert ev["ndvi"]["change"]["method"] == "median_diff"
     assert ev["ndvi"]["change"]["absolute"] == pytest.approx(0.09, abs=3e-4)
     assert res.details["vegetation"]["vegetation_status"] == "STABLE"
+    assert ev["ndvi"]["vegetation_status"] == "STABLE"
     assert ev["flood_analysis"]["status"] == "LOW" and ev["flood_analysis"]["indicator"] == 0.0
     assert ev["flood_analysis"]["method"] == "s1_rtc_vv_threshold_change"
     assert "SYNTHETIC_S1_20261121" in ev["provenance"]["sources"]
@@ -79,6 +80,7 @@ def test_scenario_vegetation_decline(s2, s1, grid, config, agents):
     assert ch["absolute"] == pytest.approx(-0.29, abs=3e-4) and ch["percent"] == pytest.approx(-39.19, abs=0.1)
     assert res.details["vegetation"]["vegetation_status"] == "UNUSUAL_DECLINE"
     assert res.details["api_summary"]["vegetation_status"] == "UNUSUAL_DECLINE"
+    assert res.evidence["ndvi"]["vegetation_status"] == "UNUSUAL_DECLINE"
     out = _assert_agent_accepts(agents, res.evidence)
     assert any("declin" in f.interpretation.lower() for f in out.report.findings)
 
@@ -96,6 +98,7 @@ def test_scenario_potential_flooding(s2, s1, grid, config, agents):
     assert fa["status"] == "HIGH" and 0.4 < fa["indicator"] < 0.7
     assert any("managed irrigation" in lim for lim in fa["limitations"])
     assert res.details["flood"]["reference_scenes"] and res.details["flood"]["affected_area_ha"] > 0.5
+    assert res.evidence["ndvi"]["vegetation_status"] == "INSUFFICIENT_DATA"  # one optical date only
     assert res.evidence["imagery_quality"]["limitations"]  # single optical scene is disclosed
     _assert_agent_accepts(agents, res.evidence)
 
@@ -106,7 +109,7 @@ def test_scenario_cloudy_imagery(s2, s1, grid, config, agents):
     res = _run(s2, s1, config)
     iq = res.evidence["imagery_quality"]
     assert iq["status"] == "CLOUDY" and iq["valid_pixel_percent"] == 0.0
-    assert res.evidence["ndvi"] == {"observations": [], "change": None}
+    assert res.evidence["ndvi"] == {"observations": [], "change": None, "vegetation_status": "INSUFFICIENT_DATA"}
     assert "inconclusive" in iq["limitations"][0]
     out = _assert_agent_accepts(agents, res.evidence)
     assert out.report.confidence in {"LOW", "INSUFFICIENT"}
@@ -117,6 +120,7 @@ def test_scenario_missing_data(s2, s1, config, agents):
     ev = res.evidence
     assert ev["imagery_quality"]["status"] == "UNAVAILABLE" and ev["imagery_quality"]["valid_pixel_percent"] is None
     assert ev["ndvi"]["observations"] == [] and ev["ndvi"]["change"] is None
+    assert ev["ndvi"]["vegetation_status"] == "INSUFFICIENT_DATA"
     assert ev["flood_analysis"] == {"status": "NOT_ANALYSED", "indicator": None, "method": None,
                                     "limitations": [ev["flood_analysis"]["limitations"][0]]}
     assert ev["provenance"]["sources"] == []

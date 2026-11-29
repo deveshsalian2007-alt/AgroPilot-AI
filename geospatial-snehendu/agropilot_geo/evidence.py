@@ -17,6 +17,7 @@ from .sentinel1 import FloodResult
 
 IMAGERY_STATUSES = {"USABLE", "CLOUDY", "STALE", "UNAVAILABLE"}
 FLOOD_STATUSES = {"NOT_ANALYSED", "LOW", "MODERATE", "HIGH", "INCONCLUSIVE"}
+VEGETATION_STATUSES = {"UNUSUAL_DECLINE", "STABLE", "INCREASE", "INSUFFICIENT_DATA"}
 
 
 def utc_now_iso() -> str:
@@ -92,7 +93,9 @@ def ndvi_section(results: list[SceneResult], change: ChangeResult) -> dict[str, 
     change_obj = None
     if change.method is not None:
         change_obj = {"absolute": change.absolute, "percent": change.percent, "method": change.method}
-    return {"observations": observations, "change": change_obj}
+    # Optional field (contract proposal 2026-11-29): compares the LAST TWO usable observations,
+    # so a reporter can cite observations[-2].median and observations[-1].median as the basis.
+    return {"observations": observations, "change": change_obj, "vegetation_status": change.vegetation_status}
 
 
 def build_evidence(
@@ -158,6 +161,13 @@ def check_evidence(ev: dict[str, Any]) -> list[str]:
         for k in ("absolute", "percent"):
             if ch.get(k) is not None and not _num(ch[k]):
                 errors.append(f"ndvi.change.{k} not numeric")
+    ndvi = ev.get("ndvi", {})
+    vs = ndvi.get("vegetation_status")
+    if vs is not None:
+        if vs not in VEGETATION_STATUSES:
+            errors.append(f"bad ndvi.vegetation_status {vs}")
+        elif (vs == "INSUFFICIENT_DATA") != (len(ndvi.get("observations", [])) < 2):
+            errors.append("ndvi.vegetation_status must be INSUFFICIENT_DATA exactly when < 2 observations")
     fa = ev.get("flood_analysis", {})
     if fa.get("status") not in FLOOD_STATUSES:
         errors.append(f"bad flood_analysis.status {fa.get('status')}")
