@@ -77,6 +77,42 @@ def detect_synthetic_markers(payload: dict[str, Any]) -> list[str]:
     return hits
 
 
+EXPERIMENTAL_METHOD_MARKERS = ("experimental", "ml_s1", "u-net", "unet")
+
+
+def evidence_synthetic_markers(evidence: Any) -> list[str]:
+    """Synthetic/mock/fixture markers in normalised ``GeospatialEvidence`` (same rules as the payload check).
+
+    Lets the reporter cap confidence even when it is called without the raw payload.
+    """
+    def _has(val: Any) -> bool:
+        return isinstance(val, str) and any(m in val.lower() for m in _SYNTHETIC_MARKERS)
+
+    hits: list[str] = []
+    if _has(getattr(evidence, "job_id", None)):
+        hits.append("job_id")
+    prov = getattr(evidence, "provenance", None)
+    if prov is not None:
+        if _has(prov.processing_version):
+            hits.append("provenance.processing_version")
+        if any(_has(s) for s in prov.sources):
+            hits.append("provenance.sources")
+    weather = getattr(evidence, "weather", None)
+    if weather is not None and _has(weather.provider):
+        hits.append("weather.provider")
+    ndvi = getattr(evidence, "ndvi", None)
+    if ndvi is not None and any(_has(o.source_id) for o in ndvi.observations):
+        hits.append("ndvi.observations.source_id")
+    return hits
+
+
+def evidence_uses_experimental_method(evidence: Any) -> bool:
+    """True if the flood/water analysis declares an experimental or ML-model method."""
+    flood = getattr(evidence, "flood_analysis", None)
+    method = (getattr(flood, "method", None) or "").lower()
+    return any(m in method for m in EXPERIMENTAL_METHOD_MARKERS)
+
+
 def _has_measured_values(payload: dict[str, Any]) -> bool:
     ndvi = payload.get("ndvi")
     if isinstance(ndvi, dict) and isinstance(ndvi.get("observations"), list):

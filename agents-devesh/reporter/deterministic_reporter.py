@@ -23,6 +23,7 @@ from schemas.evidence import (
     ReportFinding,
     WeatherStatus,
 )
+from tools.input_validator import evidence_synthetic_markers, evidence_uses_experimental_method
 
 DISCLAIMERS_EN = [
     "This advisory is based on satellite and weather indicators only and is not a confirmed disease diagnosis.",
@@ -51,8 +52,62 @@ def _fmt_num_ta(value: Optional[float]) -> str:
     return f"{value:g}"
 
 
+CONFIDENCE_RANK = {
+    ConfidenceLevel.INSUFFICIENT: 0,
+    ConfidenceLevel.LOW: 1,
+    ConfidenceLevel.MEDIUM: 2,
+    ConfidenceLevel.HIGH: 3,
+}
+SYNTHETIC_CONFIDENCE_CAP = ConfidenceLevel.LOW
+EXPERIMENTAL_CONFIDENCE_CAP = ConfidenceLevel.LOW
+UNSOURCED_CONFIDENCE_CAP = ConfidenceLevel.MEDIUM
+
+SYNTHETIC_LIMITATION_EN = (
+    "This report uses synthetic/test data, not real field observations; confidence is capped at LOW."
+)
+SYNTHETIC_LIMITATION_TA = (
+    "இந்த அறிக்கை சோதனை (செயற்கை) தரவைப் பயன்படுத்துகிறது; உண்மையான வயல் அளவீடுகள் அல்ல. நம்பகத்தன்மை LOW ஆக வரம்பிடப்பட்டுள்ளது."
+)
+EXPERIMENTAL_LIMITATION_EN = (
+    "The water analysis uses an experimental, locally unvalidated method; confidence is capped at LOW."
+)
+EXPERIMENTAL_LIMITATION_TA = (
+    "நீர் பகுப்பாய்வு உள்ளூரில் சரிபார்க்கப்படாத சோதனை முறையைப் பயன்படுத்துகிறது; நம்பகத்தன்மை LOW ஆக வரம்பிடப்பட்டுள்ளது."
+)
+
+
+def _cap(level: ConfidenceLevel, cap: ConfidenceLevel) -> ConfidenceLevel:
+    return cap if CONFIDENCE_RANK[level] > CONFIDENCE_RANK[cap] else level
+
+
+def confidence_caps(evidence: GeospatialEvidence) -> list[tuple[ConfidenceLevel, str]]:
+    """Caps that data provenance places on report confidence, with the reason for each.
+
+    Synthetic/test evidence and experimental (e.g. ML model) water analyses can never
+    produce a MEDIUM or HIGH report; measured values without any provenance source cannot
+    produce HIGH.
+    """
+    caps: list[tuple[ConfidenceLevel, str]] = []
+    markers = evidence_synthetic_markers(evidence)
+    if markers:
+        caps.append((SYNTHETIC_CONFIDENCE_CAP, f"synthetic/test data markers in {', '.join(markers)}"))
+    if evidence_uses_experimental_method(evidence):
+        caps.append((EXPERIMENTAL_CONFIDENCE_CAP, f"experimental water method '{evidence.flood_analysis.method}'"))
+    if not evidence.provenance.sources:
+        caps.append((UNSOURCED_CONFIDENCE_CAP, "no provenance sources for the evidence"))
+    return caps
+
+
 def compute_confidence(evidence: GeospatialEvidence) -> ConfidenceLevel:
-    """Deterministically assess report confidence from imagery quality and observations."""
+    """Deterministic report confidence: data quality first, then provenance caps."""
+    level = _quality_confidence(evidence)
+    for cap, _reason in confidence_caps(evidence):
+        level = _cap(level, cap)
+    return level
+
+
+def _quality_confidence(evidence: GeospatialEvidence) -> ConfidenceLevel:
+    """Confidence from imagery quality and observations only (before provenance caps)."""
     img_status = evidence.imagery_quality.status
     valid_ndvi = [
         obs for obs in evidence.ndvi.observations if obs.mean is not None or obs.median is not None
@@ -109,6 +164,11 @@ def _collect_limitations(evidence: GeospatialEvidence, lang: Language) -> list[s
             else "தேர்ந்தெடுக்கப்பட்ட காலத்தில் NDVI அளவீடுகள் எதுவும் கிடைக்கவில்லை."
         )
         limitations.append(msg)
+
+    if evidence_synthetic_markers(evidence):
+        limitations.append(SYNTHETIC_LIMITATION_EN if lang == Language.EN else SYNTHETIC_LIMITATION_TA)
+    if evidence_uses_experimental_method(evidence):
+        limitations.append(EXPERIMENTAL_LIMITATION_EN if lang == Language.EN else EXPERIMENTAL_LIMITATION_TA)
 
     # Deduplicate while preserving order
     seen: set[str] = set()

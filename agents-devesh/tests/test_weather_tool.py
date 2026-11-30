@@ -9,7 +9,7 @@ from urllib.error import URLError
 
 from orchestrator.pipeline import run_agent_pipeline
 from schemas.evidence import WeatherStatus
-from tests.synthetic_fixtures import make_synthetic_evidence
+from tests.synthetic_fixtures import make_synthetic_evidence, make_unmarked_evidence
 from tools.weather_tool import fetch_open_meteo_weather
 
 SYNTHETIC_HISTORICAL_RESPONSE: dict[str, Any] = {
@@ -152,7 +152,7 @@ class TestWeatherTool(unittest.TestCase):
             return SYNTHETIC_FORECAST_RESPONSE
 
         for lang, expected_phrase in (("en", "Historical observed weather"), ("ta", "கடந்த கால வானிலை")):
-            payload = make_synthetic_evidence(language=lang)
+            payload = make_unmarked_evidence(language=lang)  # no synthetic markers: tests the HIGH path
             payload["weather"] = {"status": "UNAVAILABLE", "provider": None, "rainfall_mm": None}
             payload["field_location"] = {"latitude": 11.0168, "longitude": 76.9558}
             payload["date_range"] = {"start": "2026-10-01", "end": "2026-10-03"}

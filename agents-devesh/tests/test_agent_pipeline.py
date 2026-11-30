@@ -15,7 +15,9 @@ from reporter.llm_provider import LLMProvider
 from reporter.output_validator import validate_report_output
 from schemas.evidence import FarmerReport, GeospatialEvidence, ReportFinding
 from tests.smoke_test import run_smoke_check
-from tests.synthetic_fixtures import make_synthetic_evidence
+from reporter.deterministic_reporter import (EXPERIMENTAL_LIMITATION_EN, SYNTHETIC_LIMITATION_EN,
+                                             SYNTHETIC_LIMITATION_TA, compute_confidence)
+from tests.synthetic_fixtures import make_synthetic_evidence, make_unmarked_evidence
 from tools.evidence_normaliser import normalise_evidence
 from tools.input_validator import validate_raw_evidence
 
@@ -126,7 +128,9 @@ class TestAgentPipeline(unittest.TestCase):
         self.assertIsNotNone(result.report)
         assert result.report is not None
         self.assertEqual(result.report.language, "en")
-        self.assertEqual(result.report.confidence, "HIGH")
+        # Synthetic evidence is capped at LOW even though its data quality would allow HIGH.
+        self.assertEqual(result.report.confidence, "LOW")
+        self.assertTrue(any("synthetic/test data" in item for item in result.report.limitations))
         self.assertEqual(result.report.generation_mode, "deterministic")
         ndvi_finding = next(f for f in result.report.findings if f.indicator == "ndvi")
         self.assertIn("2026-10-15", ndvi_finding.observation)
@@ -135,7 +139,50 @@ class TestAgentPipeline(unittest.TestCase):
 
         decoded = json.loads(json.dumps(result.to_dict(), ensure_ascii=False))
         self.assertEqual(decoded["job_id"], "synthetic-job-001")
-        self.assertEqual(decoded["report"]["confidence"], "HIGH")
+        self.assertEqual(decoded["report"]["confidence"], "LOW")
+
+        unmarked = run_agent_pipeline(make_unmarked_evidence())
+        assert unmarked.report is not None
+        self.assertEqual(unmarked.report.confidence, "HIGH")
+
+    def test_synthetic_and_experimental_evidence_never_high(self) -> None:
+        for lang in ("en", "ta"):
+            result = run_agent_pipeline(make_synthetic_evidence(language=lang))
+            assert result.report is not None
+            self.assertEqual(result.report.confidence, "LOW")
+            self.assertIn(SYNTHETIC_LIMITATION_EN if lang == "en" else SYNTHETIC_LIMITATION_TA,
+                          result.report.limitations)
+
+        for method in ("ml_s1_surface_water_segmentation", "EXPERIMENTAL U-Net water"):
+            payload = make_unmarked_evidence()
+            payload["flood_analysis"]["method"] = method
+            result = run_agent_pipeline(payload)
+            assert result.report is not None
+            self.assertEqual(result.report.confidence, "LOW", msg=method)
+            self.assertIn(EXPERIMENTAL_LIMITATION_EN, result.report.limitations)
+
+        payload = make_unmarked_evidence()
+        payload["provenance"]["sources"] = []
+        result = run_agent_pipeline(payload)
+        assert result.report is not None
+        self.assertEqual(result.report.confidence, "MEDIUM")
+
+        # Caps never raise confidence: poor imagery stays INSUFFICIENT.
+        payload = make_synthetic_evidence()
+        payload["ndvi"] = {"observations": [], "change": None}
+        self.assertEqual(compute_confidence(normalise_evidence(payload)).value, "INSUFFICIENT")
+
+    def test_llm_cannot_claim_more_confidence_than_evidence(self) -> None:
+        evidence = normalise_evidence(make_synthetic_evidence())
+        check = validate_report_output(_ValidGroundedLLM().generate_report(evidence), evidence)
+        self.assertFalse(check.is_valid)
+        self.assertTrue(any("exceeds the evidence-supported confidence 'LOW'" in v for v in check.violations))
+
+        result = run_agent_pipeline(make_synthetic_evidence(), llm_provider=_ValidGroundedLLM())
+        assert result.report is not None
+        self.assertEqual(result.report.generation_mode, "deterministic")
+        self.assertEqual(result.report.confidence, "LOW")
+        self.assertTrue(any("exceeds the evidence-supported confidence" in w for w in result.validation_warnings))
 
     def test_valid_tamil_deterministic_pipeline(self) -> None:
         result = run_agent_pipeline(make_synthetic_evidence(language="ta"))
@@ -165,7 +212,7 @@ class TestAgentPipeline(unittest.TestCase):
         self.assertTrue(any("STALE" in item for item in result.report.limitations))
 
     def test_missing_weather_data_preserves_null_and_caps_confidence(self) -> None:
-        payload = make_synthetic_evidence()
+        payload = make_unmarked_evidence()
         payload["weather"] = {
             "status": "UNAVAILABLE",
             "provider": None,
@@ -262,12 +309,12 @@ class TestAgentPipeline(unittest.TestCase):
         self.assertTrue(any("Forbidden diagnostic or prescriptive phrase" in w for w in result.validation_warnings))
 
     def test_valid_grounded_llm_is_accepted(self) -> None:
-        evidence = normalise_evidence(make_synthetic_evidence())
+        evidence = normalise_evidence(make_unmarked_evidence())
         llm_report = _ValidGroundedLLM().generate_report(evidence)
         check = validate_report_output(llm_report, evidence)
         self.assertTrue(check.is_valid, msg=f"Unexpected violations: {check.violations}")
 
-        result = run_agent_pipeline(make_synthetic_evidence(), llm_provider=_ValidGroundedLLM())
+        result = run_agent_pipeline(make_unmarked_evidence(), llm_provider=_ValidGroundedLLM())
         self.assertEqual(result.status, "COMPLETED")
         assert result.report is not None
         self.assertEqual(result.report.generation_mode, "llm")

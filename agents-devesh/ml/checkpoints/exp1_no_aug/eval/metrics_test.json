@@ -1,0 +1,22 @@
+{
+  "split": "test",
+  "chips_evaluated": 89,
+  "threshold": 0.5,
+  "metrics": {
+    "loss": 0.6619078697783224,
+    "iou": 0.5332916338778153,
+    "dice": 0.6956167008217201,
+    "precision": 0.5756731362105251,
+    "recall": 0.878696210906685,
+    "tp": 2209928,
+    "fp": 1628931,
+    "fn": 305080,
+    "tn": 16300020
+  },
+  "previews": [
+    "agents-devesh\\ml\\checkpoints\\exp1_no_aug\\eval\\Ghana_313799_eval.png",
+    "agents-devesh\\ml\\checkpoints\\exp1_no_aug\\eval\\Ghana_1078550_eval.png",
+    "agents-devesh\\ml\\checkpoints\\exp1_no_aug\\eval\\Ghana_97059_eval.png",
+    "agents-devesh\\ml\\checkpoints\\exp1_no_aug\\eval\\Ghana_359826_eval.png"
+  ]
+}

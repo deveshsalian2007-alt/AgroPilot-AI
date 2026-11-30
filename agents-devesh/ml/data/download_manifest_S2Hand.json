@@ -1,0 +1,17 @@
+{
+  "source": "official Sen1Floods11 GCS v1.1",
+  "splits": [
+    "train",
+    "valid",
+    "test"
+  ],
+  "modalities": [
+    "S2Hand"
+  ],
+  "max_per_split": null,
+  "statistics": {
+    "requested_chips": 431,
+    "failures": 0,
+    "S2Hand_ok": 431
+  }
+}

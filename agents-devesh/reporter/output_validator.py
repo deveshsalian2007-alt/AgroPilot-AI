@@ -58,6 +58,15 @@ def validate_report_output(report: FarmerReport, evidence: GeospatialEvidence) -
 
     if report.confidence not in {c.value for c in ConfidenceLevel}:
         violations.append(f"Invalid report confidence: '{report.confidence}'.")
+    else:
+        # A generated (e.g. LLM) report may never claim more confidence than the evidence supports.
+        from reporter.deterministic_reporter import CONFIDENCE_RANK, compute_confidence
+        allowed = compute_confidence(evidence)
+        if CONFIDENCE_RANK[ConfidenceLevel(report.confidence)] > CONFIDENCE_RANK[allowed]:
+            violations.append(
+                f"Report confidence '{report.confidence}' exceeds the evidence-supported confidence "
+                f"'{allowed.value}'."
+            )
 
     if report.language != evidence.language.value:
         violations.append(

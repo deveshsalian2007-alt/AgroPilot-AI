@@ -65,3 +65,23 @@ def make_synthetic_evidence(**overrides: Any) -> dict[str, Any]:
     payload = copy.deepcopy(SYNTHETIC_INTEGRATION_EVIDENCE)
     payload.update(overrides)
     return payload
+
+
+def make_unmarked_evidence(**overrides: Any) -> dict[str, Any]:
+    """The same SYNTHETIC numbers with the synthetic markers removed from identifiers.
+
+    Still test data, NOT real observations. It exists only to exercise the data-quality
+    confidence rules (which can reach HIGH) separately from the provenance caps that
+    always limit evidence marked synthetic to LOW.
+    """
+    payload = make_synthetic_evidence()
+    payload["job_id"] = "job-001"
+    payload["ndvi"]["observations"][0]["source_id"] = "S2-B"
+    payload["ndvi"]["observations"][1]["source_id"] = "S2-A"
+    payload["flood_analysis"]["method"] = "s1_threshold"
+    payload["flood_analysis"]["limitations"] = []
+    payload["weather"]["provider"] = "open-meteo"
+    payload["provenance"]["processing_version"] = "0.1.0"
+    payload["provenance"]["sources"] = ["S2-A", "S2-B", "open-meteo"]
+    payload.update(overrides)
+    return payload

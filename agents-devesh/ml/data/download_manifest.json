@@ -1,0 +1,15 @@
+{
+  "source": "official Sen1Floods11 GCS v1.1",
+  "splits": [
+    "train",
+    "valid",
+    "test"
+  ],
+  "max_per_split": null,
+  "statistics": {
+    "requested_pairs": 431,
+    "s1_ok": 431,
+    "label_ok": 431,
+    "failures": 0
+  }
+}

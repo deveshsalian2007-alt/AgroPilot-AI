@@ -1,0 +1,162 @@
+{
+  "cloud_heuristic": {
+    "enabled": true,
+    "blue_b2_min": 0.2,
+    "cirrus_b10_min": 0.02
+  },
+  "by_split": {
+    "train": {
+      "chips": 252,
+      "s2_present": 252,
+      "grid_aligned": 252,
+      "label_has_valid_pixels": 251,
+      "paired_with_any_valid_s2_on_labelled": 244,
+      "paired_with_ge50pct_valid_s2_on_labelled": 236
+    },
+    "valid": {
+      "chips": 89,
+      "s2_present": 89,
+      "grid_aligned": 89,
+      "label_has_valid_pixels": 86,
+      "paired_with_any_valid_s2_on_labelled": 83,
+      "paired_with_ge50pct_valid_s2_on_labelled": 81
+    },
+    "test": {
+      "chips": 90,
+      "s2_present": 90,
+      "grid_aligned": 90,
+      "label_has_valid_pixels": 89,
+      "paired_with_any_valid_s2_on_labelled": 86,
+      "paired_with_ge50pct_valid_s2_on_labelled": 81
+    }
+  },
+  "per_event": {
+    "Ghana": {
+      "chips": 53,
+      "s2_valid_within_labelled_mean": 0.879,
+      "cloud_suspect_mean": 0.1676,
+      "s1_date": "2018-09-18",
+      "s2_date": "2018-09-19",
+      "s2_minus_s1_days": 1
+    },
+    "India": {
+      "chips": 68,
+      "s2_valid_within_labelled_mean": 0.9792,
+      "cloud_suspect_mean": 0.1046,
+      "s1_date": "2016-08-12",
+      "s2_date": "2016-08-12",
+      "s2_minus_s1_days": 0
+    },
+    "Cambodia": {
+      "chips": 30,
+      "s2_valid_within_labelled_mean": 0.9806,
+      "cloud_suspect_mean": 0.0823,
+      "s1_date": "2018-08-05",
+      "s2_date": "2018-08-04",
+      "s2_minus_s1_days": -1
+    },
+    "Nigeria": {
+      "chips": 18,
+      "s2_valid_within_labelled_mean": 0.9757,
+      "cloud_suspect_mean": 0.1019,
+      "s1_date": "2018-09-21",
+      "s2_date": "2018-09-20",
+      "s2_minus_s1_days": -1
+    },
+    "Pakistan": {
+      "chips": 28,
+      "s2_valid_within_labelled_mean": 0.7051,
+      "cloud_suspect_mean": 0.4224,
+      "s1_date": "2017-06-28",
+      "s2_date": "2017-06-28",
+      "s2_minus_s1_days": 0
+    },
+    "Paraguay": {
+      "chips": 67,
+      "s2_valid_within_labelled_mean": 0.777,
+      "cloud_suspect_mean": 0.2225,
+      "s1_date": "2018-10-31",
+      "s2_date": "2018-10-31",
+      "s2_minus_s1_days": 0
+    },
+    "Somalia": {
+      "chips": 26,
+      "s2_valid_within_labelled_mean": 0.935,
+      "cloud_suspect_mean": 0.2195,
+      "s1_date": "2018-05-07",
+      "s2_date": "2018-05-05",
+      "s2_minus_s1_days": -2
+    },
+    "Spain": {
+      "chips": 30,
+      "s2_valid_within_labelled_mean": 0.9671,
+      "cloud_suspect_mean": 0.0335,
+      "s1_date": "2019-09-17",
+      "s2_date": "2019-09-18",
+      "s2_minus_s1_days": 1
+    },
+    "Sri-Lanka": {
+      "chips": 42,
+      "s2_valid_within_labelled_mean": 0.8256,
+      "cloud_suspect_mean": 0.2187,
+      "s1_date": "2017-05-30",
+      "s2_date": "2017-05-28",
+      "s2_minus_s1_days": -2
+    },
+    "USA": {
+      "chips": 69,
+      "s2_valid_within_labelled_mean": 0.9842,
+      "cloud_suspect_mean": 0.0144,
+      "s1_date": "2019-05-22",
+      "s2_date": "2019-05-22",
+      "s2_minus_s1_days": 0
+    }
+  },
+  "ndvi_global_range": [
+    -0.597309410572052,
+    0.8862637281417847
+  ],
+  "ndvi_within_minus1_1": true,
+  "cloud_calibration_toa_percentiles": {
+    "label_valid": {
+      "B2": {
+        "50": 0.114,
+        "90": 0.1709,
+        "95": 0.1924,
+        "99": 0.2322
+      },
+      "B10": {
+        "50": 0.0019,
+        "90": 0.01,
+        "95": 0.0221,
+        "99": 0.073
+      }
+    },
+    "label_nodata": {
+      "B2": {
+        "50": 0.2425,
+        "90": 0.4483,
+        "95": 0.5304,
+        "99": 0.6765
+      },
+      "B10": {
+        "50": 0.0052,
+        "90": 0.0157,
+        "95": 0.0299,
+        "99": 0.0778
+      }
+    }
+  },
+  "problems": [],
+  "train_red_nir_stats": {
+    "pixels": 54950200,
+    "mean": [
+      0.1011,
+      0.2517
+    ],
+    "std": [
+      0.0465,
+      0.0846
+    ]
+  }
+}
