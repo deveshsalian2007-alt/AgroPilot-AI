@@ -1,0 +1,10 @@
+{
+  "field_id": "demo_field_cauvery_delta_01",
+  "crop": "paddy",
+  "language": "en",
+  "field": {
+    "type": "Polygon",
+    "coordinates": [[[79.42, 10.78], [79.4215, 10.78], [79.4215, 10.7813], [79.42, 10.7813], [79.42, 10.78]]]
+  },
+  "date_range": {"start": "2026-11-01", "end": "2026-11-30"}
+}
