@@ -1,0 +1,1314 @@
+{
+ "job_id": "demo-decline",
+ "status": "COMPLETED",
+ "stage": "COMPLETED",
+ "updated_at": "2026-11-27T10:00:00Z",
+ "maps_base_url": "mock/decline/",
+ "evidence": {
+  "job_id": "demo-decline",
+  "crop": "paddy",
+  "language": "en",
+  "imagery_quality": {
+   "status": "USABLE",
+   "valid_pixel_percent": 100.0,
+   "limitations": [
+    "Cloudy scenes excluded from NDVI (less than 60% clear field pixels): 2026-08-13, 2026-09-02, 2026-10-02, 2026-10-07, 2026-10-22, 2026-11-01, 2026-11-16, 2026-11-26."
+   ]
+  },
+  "ndvi": {
+   "observations": [
+    {
+     "date": "2026-08-03",
+     "mean": 0.1608,
+     "median": 0.1608,
+     "source_id": "SYNTHETIC_S2_20260803"
+    },
+    {
+     "date": "2026-08-08",
+     "mean": 0.1671,
+     "median": 0.167,
+     "source_id": "SYNTHETIC_S2_20260808"
+    },
+    {
+     "date": "2026-08-18",
+     "mean": 0.1917,
+     "median": 0.1915,
+     "source_id": "SYNTHETIC_S2_20260818"
+    },
+    {
+     "date": "2026-08-23",
+     "mean": 0.2138,
+     "median": 0.2137,
+     "source_id": "SYNTHETIC_S2_20260823"
+    },
+    {
+     "date": "2026-08-28",
+     "mean": 0.2456,
+     "median": 0.2455,
+     "source_id": "SYNTHETIC_S2_20260828"
+    },
+    {
+     "date": "2026-09-07",
+     "mean": 0.345,
+     "median": 0.3449,
+     "source_id": "SYNTHETIC_S2_20260907"
+    },
+    {
+     "date": "2026-09-12",
+     "mean": 0.4105,
+     "median": 0.4104,
+     "source_id": "SYNTHETIC_S2_20260912"
+    },
+    {
+     "date": "2026-09-17",
+     "mean": 0.4868,
+     "median": 0.4889,
+     "source_id": "SYNTHETIC_S2_20260917"
+    },
+    {
+     "date": "2026-09-22",
+     "mean": 0.5465,
+     "median": 0.5465,
+     "source_id": "SYNTHETIC_S2_20260922"
+    },
+    {
+     "date": "2026-09-27",
+     "mean": 0.6039,
+     "median": 0.6038,
+     "source_id": "SYNTHETIC_S2_20260927"
+    },
+    {
+     "date": "2026-10-12",
+     "mean": 0.7058,
+     "median": 0.7058,
+     "source_id": "SYNTHETIC_S2_20261012"
+    },
+    {
+     "date": "2026-10-17",
+     "mean": 0.7215,
+     "median": 0.7214,
+     "source_id": "SYNTHETIC_S2_20261017"
+    },
+    {
+     "date": "2026-10-27",
+     "mean": 0.7384,
+     "median": 0.7384,
+     "source_id": "SYNTHETIC_S2_20261027"
+    },
+    {
+     "date": "2026-11-06",
+     "mean": 0.752,
+     "median": 0.7544,
+     "source_id": "SYNTHETIC_S2_20261106"
+    },
+    {
+     "date": "2026-11-11",
+     "mean": 0.7471,
+     "median": 0.7471,
+     "source_id": "SYNTHETIC_S2_20261111"
+    },
+    {
+     "date": "2026-11-21",
+     "mean": 0.4624,
+     "median": 0.4568,
+     "source_id": "SYNTHETIC_S2_20261121"
+    }
+   ],
+   "change": {
+    "absolute": 0.296,
+    "percent": 184.08,
+    "method": "median_diff"
+   }
+  },
+  "flood_analysis": {
+   "status": "LOW",
+   "indicator": 0.0,
+   "method": "s1_rtc_vv_threshold_change",
+   "limitations": [
+    "Sentinel-1 radar screening flags possible surface water from low backscatter; it does not confirm flood damage.",
+    "Flooded fields under a tall or dense crop canopy can appear brighter, not darker, on radar and may be missed.",
+    "Standing water is normal in paddy during puddling and early growth, so a positive screen may reflect managed irrigation rather than flooding."
+   ]
+  },
+  "weather": {
+   "status": "AVAILABLE",
+   "provider": "synthetic-open-meteo",
+   "rainfall_mm": 4.2,
+   "retrieved_at": "2026-11-27",
+   "limitations": [],
+   "temperature_c_mean": 28.9,
+   "humidity_percent_mean": 68.0,
+   "period_start": "2026-11-20",
+   "period_end": "2026-11-27",
+   "forecast_days": 7,
+   "forecast_rainfall_mm": 6.1,
+   "forecast_temperature_c_mean": 29.3,
+   "forecast_humidity_percent_mean": 66.0
+  },
+  "provenance": {
+   "generated_at": "2026-11-28T17:32:55Z",
+   "processing_version": "0.1.0",
+   "sources": [
+    "SYNTHETIC_S2_20260803",
+    "SYNTHETIC_S2_20260808",
+    "SYNTHETIC_S2_20260818",
+    "SYNTHETIC_S2_20260823",
+    "SYNTHETIC_S2_20260828",
+    "SYNTHETIC_S2_20260907",
+    "SYNTHETIC_S2_20260912",
+    "SYNTHETIC_S2_20260917",
+    "SYNTHETIC_S2_20260922",
+    "SYNTHETIC_S2_20260927",
+    "SYNTHETIC_S2_20261012",
+    "SYNTHETIC_S2_20261017",
+    "SYNTHETIC_S2_20261027",
+    "SYNTHETIC_S2_20261106",
+    "SYNTHETIC_S2_20261111",
+    "SYNTHETIC_S2_20261121",
+    "SYNTHETIC_S1_20261125",
+    "SYNTHETIC_S1_20261020",
+    "SYNTHETIC_S1_20261101",
+    "SYNTHETIC_S1_20261113"
+   ]
+  },
+  "field_location": {
+   "latitude": 10.78065,
+   "longitude": 79.42075
+  },
+  "date_range": {
+   "start": "2026-08-01",
+   "end": "2026-11-27"
+  }
+ },
+ "details": {
+  "job_id": "demo-decline",
+  "processing_version": "0.1.0",
+  "field": {
+   "area_ha": 2.359,
+   "centroid": {
+    "latitude": 10.78065,
+    "longitude": 79.42075
+   },
+   "utm_crs": "EPSG:32644",
+   "grid": {
+    "width": 24,
+    "height": 22,
+    "resolution_m": 10.0,
+    "field_pixels": 224
+   }
+  },
+  "period": {
+   "start": "2026-08-01",
+   "end": "2026-11-27"
+  },
+  "catalogues": {
+   "sentinel2": "synthetic-s2",
+   "sentinel1": "synthetic-s1"
+  },
+  "sentinel2": {
+   "scenes_found": 24,
+   "scenes_usable": 16,
+   "catalogue_error": null,
+   "timeline": [
+    {
+     "date": "2026-08-03",
+     "scene_id": "SYNTHETIC_S2_20260803",
+     "status": "USABLE",
+     "valid_pixel_percent": 100.0,
+     "cloud_shadow_percent": 0.0,
+     "valid_pixels": 224,
+     "field_pixels": 224,
+     "ndvi_mean": 0.1608,
+     "ndvi_median": 0.1608,
+     "ndvi_p10": 0.1172,
+     "ndvi_p90": 0.2014,
+     "ndvi_std": 0.0321,
+     "error": null
+    },
+    {
+     "date": "2026-08-08",
+     "scene_id": "SYNTHETIC_S2_20260808",
+     "status": "USABLE",
+     "valid_pixel_percent": 100.0,
+     "cloud_shadow_percent": 0.0,
+     "valid_pixels": 224,
+     "field_pixels": 224,
+     "ndvi_mean": 0.1671,
+     "ndvi_median": 0.167,
+     "ndvi_p10": 0.1234,
+     "ndvi_p90": 0.2077,
+     "ndvi_std": 0.0321,
+     "error": null
+    },
+    {
+     "date": "2026-08-13",
+     "scene_id": "SYNTHETIC_S2_20260813",
+     "status": "CLOUDY",
+     "valid_pixel_percent": 0.0,
+     "cloud_shadow_percent": 100.0,
+     "valid_pixels": 0,
+     "field_pixels": 224,
+     "ndvi_mean": null,
+     "ndvi_median": null,
+     "ndvi_p10": null,
+     "ndvi_p90": null,
+     "ndvi_std": null,
+     "error": null
+    },
+    {
+     "date": "2026-08-18",
+     "scene_id": "SYNTHETIC_S2_20260818",
+     "status": "USABLE",
+     "valid_pixel_percent": 100.0,
+     "cloud_shadow_percent": 0.0,
+     "valid_pixels": 224,
+     "field_pixels": 224,
+     "ndvi_mean": 0.1917,
+     "ndvi_median": 0.1915,
+     "ndvi_p10": 0.148,
+     "ndvi_p90": 0.2322,
+     "ndvi_std": 0.0321,
+     "error": null
+    },
+    {
+     "date": "2026-08-23",
+     "scene_id": "SYNTHETIC_S2_20260823",
+     "status": "USABLE",
+     "valid_pixel_percent": 100.0,
+     "cloud_shadow_percent": 0.0,
+     "valid_pixels": 224,
+     "field_pixels": 224,
+     "ndvi_mean": 0.2138,
+     "ndvi_median": 0.2137,
+     "ndvi_p10": 0.17,
+     "ndvi_p90": 0.2543,
+     "ndvi_std": 0.0321,
+     "error": null
+    },
+    {
+     "date": "2026-08-28",
+     "scene_id": "SYNTHETIC_S2_20260828",
+     "status": "USABLE",
+     "valid_pixel_percent": 100.0,
+     "cloud_shadow_percent": 0.0,
+     "valid_pixels": 224,
+     "field_pixels": 224,
+     "ndvi_mean": 0.2456,
+     "ndvi_median": 0.2455,
+     "ndvi_p10": 0.202,
+     "ndvi_p90": 0.2862,
+     "ndvi_std": 0.0321,
+     "error": null
+    },
+    {
+     "date": "2026-09-02",
+     "scene_id": "SYNTHETIC_S2_20260902",
+     "status": "CLOUDY",
+     "valid_pixel_percent": 0.0,
+     "cloud_shadow_percent": 100.0,
+     "valid_pixels": 0,
+     "field_pixels": 224,
+     "ndvi_mean": null,
+     "ndvi_median": null,
+     "ndvi_p10": null,
+     "ndvi_p90": null,
+     "ndvi_std": null,
+     "error": null
+    },
+    {
+     "date": "2026-09-07",
+     "scene_id": "SYNTHETIC_S2_20260907",
+     "status": "USABLE",
+     "valid_pixel_percent": 100.0,
+     "cloud_shadow_percent": 0.0,
+     "valid_pixels": 224,
+     "field_pixels": 224,
+     "ndvi_mean": 0.345,
+     "ndvi_median": 0.3449,
+     "ndvi_p10": 0.3013,
+     "ndvi_p90": 0.3855,
+     "ndvi_std": 0.0321,
+     "error": null
+    },
+    {
+     "date": "2026-09-12",
+     "scene_id": "SYNTHETIC_S2_20260912",
+     "status": "USABLE",
+     "valid_pixel_percent": 100.0,
+     "cloud_shadow_percent": 0.0,
+     "valid_pixels": 224,
+     "field_pixels": 224,
+     "ndvi_mean": 0.4105,
+     "ndvi_median": 0.4104,
+     "ndvi_p10": 0.3669,
+     "ndvi_p90": 0.451,
+     "ndvi_std": 0.0321,
+     "error": null
+    },
+    {
+     "date": "2026-09-17",
+     "scene_id": "SYNTHETIC_S2_20260917",
+     "status": "USABLE",
+     "valid_pixel_percent": 78.6,
+     "cloud_shadow_percent": 7.1,
+     "valid_pixels": 176,
+     "field_pixels": 224,
+     "ndvi_mean": 0.4868,
+     "ndvi_median": 0.4889,
+     "ndvi_p10": 0.4429,
+     "ndvi_p90": 0.5301,
+     "ndvi_std": 0.031,
+     "error": null
+    },
+    {
+     "date": "2026-09-22",
+     "scene_id": "SYNTHETIC_S2_20260922",
+     "status": "USABLE",
+     "valid_pixel_percent": 100.0,
+     "cloud_shadow_percent": 0.0,
+     "valid_pixels": 224,
+     "field_pixels": 224,
+     "ndvi_mean": 0.5465,
+     "ndvi_median": 0.5465,
+     "ndvi_p10": 0.5029,
+     "ndvi_p90": 0.5871,
+     "ndvi_std": 0.0321,
+     "error": null
+    },
+    {
+     "date": "2026-09-27",
+     "scene_id": "SYNTHETIC_S2_20260927",
+     "status": "USABLE",
+     "valid_pixel_percent": 100.0,
+     "cloud_shadow_percent": 0.0,
+     "valid_pixels": 224,
+     "field_pixels": 224,
+     "ndvi_mean": 0.6039,
+     "ndvi_median": 0.6038,
+     "ndvi_p10": 0.5602,
+     "ndvi_p90": 0.6445,
+     "ndvi_std": 0.0321,
+     "error": null
+    },
+    {
+     "date": "2026-10-02",
+     "scene_id": "SYNTHETIC_S2_20261002",
+     "status": "CLOUDY",
+     "valid_pixel_percent": 0.0,
+     "cloud_shadow_percent": 100.0,
+     "valid_pixels": 0,
+     "field_pixels": 224,
+     "ndvi_mean": null,
+     "ndvi_median": null,
+     "ndvi_p10": null,
+     "ndvi_p90": null,
+     "ndvi_std": null,
+     "error": null
+    },
+    {
+     "date": "2026-10-07",
+     "scene_id": "SYNTHETIC_S2_20261007",
+     "status": "CLOUDY",
+     "valid_pixel_percent": 0.0,
+     "cloud_shadow_percent": 100.0,
+     "valid_pixels": 0,
+     "field_pixels": 224,
+     "ndvi_mean": null,
+     "ndvi_median": null,
+     "ndvi_p10": null,
+     "ndvi_p90": null,
+     "ndvi_std": null,
+     "error": null
+    },
+    {
+     "date": "2026-10-12",
+     "scene_id": "SYNTHETIC_S2_20261012",
+     "status": "USABLE",
+     "valid_pixel_percent": 100.0,
+     "cloud_shadow_percent": 0.0,
+     "valid_pixels": 224,
+     "field_pixels": 224,
+     "ndvi_mean": 0.7058,
+     "ndvi_median": 0.7058,
+     "ndvi_p10": 0.6622,
+     "ndvi_p90": 0.7462,
+     "ndvi_std": 0.0321,
+     "error": null
+    },
+    {
+     "date": "2026-10-17",
+     "scene_id": "SYNTHETIC_S2_20261017",
+     "status": "USABLE",
+     "valid_pixel_percent": 100.0,
+     "cloud_shadow_percent": 0.0,
+     "valid_pixels": 224,
+     "field_pixels": 224,
+     "ndvi_mean": 0.7215,
+     "ndvi_median": 0.7214,
+     "ndvi_p10": 0.6779,
+     "ndvi_p90": 0.762,
+     "ndvi_std": 0.0321,
+     "error": null
+    },
+    {
+     "date": "2026-10-22",
+     "scene_id": "SYNTHETIC_S2_20261022",
+     "status": "CLOUDY",
+     "valid_pixel_percent": 0.0,
+     "cloud_shadow_percent": 100.0,
+     "valid_pixels": 0,
+     "field_pixels": 224,
+     "ndvi_mean": null,
+     "ndvi_median": null,
+     "ndvi_p10": null,
+     "ndvi_p90": null,
+     "ndvi_std": null,
+     "error": null
+    },
+    {
+     "date": "2026-10-27",
+     "scene_id": "SYNTHETIC_S2_20261027",
+     "status": "USABLE",
+     "valid_pixel_percent": 100.0,
+     "cloud_shadow_percent": 0.0,
+     "valid_pixels": 224,
+     "field_pixels": 224,
+     "ndvi_mean": 0.7384,
+     "ndvi_median": 0.7384,
+     "ndvi_p10": 0.6947,
+     "ndvi_p90": 0.7788,
+     "ndvi_std": 0.0321,
+     "error": null
+    },
+    {
+     "date": "2026-11-01",
+     "scene_id": "SYNTHETIC_S2_20261101",
+     "status": "CLOUDY",
+     "valid_pixel_percent": 0.0,
+     "cloud_shadow_percent": 100.0,
+     "valid_pixels": 0,
+     "field_pixels": 224,
+     "ndvi_mean": null,
+     "ndvi_median": null,
+     "ndvi_p10": null,
+     "ndvi_p90": null,
+     "ndvi_std": null,
+     "error": null
+    },
+    {
+     "date": "2026-11-06",
+     "scene_id": "SYNTHETIC_S2_20261106",
+     "status": "USABLE",
+     "valid_pixel_percent": 78.6,
+     "cloud_shadow_percent": 7.1,
+     "valid_pixels": 176,
+     "field_pixels": 224,
+     "ndvi_mean": 0.752,
+     "ndvi_median": 0.7544,
+     "ndvi_p10": 0.7081,
+     "ndvi_p90": 0.7953,
+     "ndvi_std": 0.031,
+     "error": null
+    },
+    {
+     "date": "2026-11-11",
+     "scene_id": "SYNTHETIC_S2_20261111",
+     "status": "USABLE",
+     "valid_pixel_percent": 100.0,
+     "cloud_shadow_percent": 0.0,
+     "valid_pixels": 224,
+     "field_pixels": 224,
+     "ndvi_mean": 0.7471,
+     "ndvi_median": 0.7471,
+     "ndvi_p10": 0.7033,
+     "ndvi_p90": 0.7876,
+     "ndvi_std": 0.0321,
+     "error": null
+    },
+    {
+     "date": "2026-11-16",
+     "scene_id": "SYNTHETIC_S2_20261116",
+     "status": "CLOUDY",
+     "valid_pixel_percent": 0.0,
+     "cloud_shadow_percent": 100.0,
+     "valid_pixels": 0,
+     "field_pixels": 224,
+     "ndvi_mean": null,
+     "ndvi_median": null,
+     "ndvi_p10": null,
+     "ndvi_p90": null,
+     "ndvi_std": null,
+     "error": null
+    },
+    {
+     "date": "2026-11-21",
+     "scene_id": "SYNTHETIC_S2_20261121",
+     "status": "USABLE",
+     "valid_pixel_percent": 100.0,
+     "cloud_shadow_percent": 0.0,
+     "valid_pixels": 224,
+     "field_pixels": 224,
+     "ndvi_mean": 0.4624,
+     "ndvi_median": 0.4568,
+     "ndvi_p10": 0.2645,
+     "ndvi_p90": 0.6851,
+     "ndvi_std": 0.1517,
+     "error": null
+    },
+    {
+     "date": "2026-11-26",
+     "scene_id": "SYNTHETIC_S2_20261126",
+     "status": "CLOUDY",
+     "valid_pixel_percent": 0.0,
+     "cloud_shadow_percent": 100.0,
+     "valid_pixels": 0,
+     "field_pixels": 224,
+     "ndvi_mean": null,
+     "ndvi_median": null,
+     "ndvi_p10": null,
+     "ndvi_p90": null,
+     "ndvi_std": null,
+     "error": null
+    }
+   ],
+   "scenes": [
+    {
+     "scene_id": "SYNTHETIC_S2_20260803",
+     "datetime": "2026-08-03T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20260803/red",
+     "nir_href": "SYNTHETIC_S2_20260803/nir",
+     "scl_href": "SYNTHETIC_S2_20260803/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20260808",
+     "datetime": "2026-08-08T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20260808/red",
+     "nir_href": "SYNTHETIC_S2_20260808/nir",
+     "scl_href": "SYNTHETIC_S2_20260808/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20260813",
+     "datetime": "2026-08-13T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20260813/red",
+     "nir_href": "SYNTHETIC_S2_20260813/nir",
+     "scl_href": "SYNTHETIC_S2_20260813/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20260818",
+     "datetime": "2026-08-18T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20260818/red",
+     "nir_href": "SYNTHETIC_S2_20260818/nir",
+     "scl_href": "SYNTHETIC_S2_20260818/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20260823",
+     "datetime": "2026-08-23T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20260823/red",
+     "nir_href": "SYNTHETIC_S2_20260823/nir",
+     "scl_href": "SYNTHETIC_S2_20260823/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20260828",
+     "datetime": "2026-08-28T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20260828/red",
+     "nir_href": "SYNTHETIC_S2_20260828/nir",
+     "scl_href": "SYNTHETIC_S2_20260828/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20260902",
+     "datetime": "2026-09-02T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20260902/red",
+     "nir_href": "SYNTHETIC_S2_20260902/nir",
+     "scl_href": "SYNTHETIC_S2_20260902/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20260907",
+     "datetime": "2026-09-07T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20260907/red",
+     "nir_href": "SYNTHETIC_S2_20260907/nir",
+     "scl_href": "SYNTHETIC_S2_20260907/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20260912",
+     "datetime": "2026-09-12T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20260912/red",
+     "nir_href": "SYNTHETIC_S2_20260912/nir",
+     "scl_href": "SYNTHETIC_S2_20260912/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20260917",
+     "datetime": "2026-09-17T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20260917/red",
+     "nir_href": "SYNTHETIC_S2_20260917/nir",
+     "scl_href": "SYNTHETIC_S2_20260917/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20260922",
+     "datetime": "2026-09-22T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20260922/red",
+     "nir_href": "SYNTHETIC_S2_20260922/nir",
+     "scl_href": "SYNTHETIC_S2_20260922/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20260927",
+     "datetime": "2026-09-27T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20260927/red",
+     "nir_href": "SYNTHETIC_S2_20260927/nir",
+     "scl_href": "SYNTHETIC_S2_20260927/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20261002",
+     "datetime": "2026-10-02T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20261002/red",
+     "nir_href": "SYNTHETIC_S2_20261002/nir",
+     "scl_href": "SYNTHETIC_S2_20261002/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20261007",
+     "datetime": "2026-10-07T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20261007/red",
+     "nir_href": "SYNTHETIC_S2_20261007/nir",
+     "scl_href": "SYNTHETIC_S2_20261007/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20261012",
+     "datetime": "2026-10-12T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20261012/red",
+     "nir_href": "SYNTHETIC_S2_20261012/nir",
+     "scl_href": "SYNTHETIC_S2_20261012/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20261017",
+     "datetime": "2026-10-17T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20261017/red",
+     "nir_href": "SYNTHETIC_S2_20261017/nir",
+     "scl_href": "SYNTHETIC_S2_20261017/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20261022",
+     "datetime": "2026-10-22T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20261022/red",
+     "nir_href": "SYNTHETIC_S2_20261022/nir",
+     "scl_href": "SYNTHETIC_S2_20261022/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20261027",
+     "datetime": "2026-10-27T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20261027/red",
+     "nir_href": "SYNTHETIC_S2_20261027/nir",
+     "scl_href": "SYNTHETIC_S2_20261027/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20261101",
+     "datetime": "2026-11-01T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20261101/red",
+     "nir_href": "SYNTHETIC_S2_20261101/nir",
+     "scl_href": "SYNTHETIC_S2_20261101/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20261106",
+     "datetime": "2026-11-06T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20261106/red",
+     "nir_href": "SYNTHETIC_S2_20261106/nir",
+     "scl_href": "SYNTHETIC_S2_20261106/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20261111",
+     "datetime": "2026-11-11T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20261111/red",
+     "nir_href": "SYNTHETIC_S2_20261111/nir",
+     "scl_href": "SYNTHETIC_S2_20261111/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20261116",
+     "datetime": "2026-11-16T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20261116/red",
+     "nir_href": "SYNTHETIC_S2_20261116/nir",
+     "scl_href": "SYNTHETIC_S2_20261116/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20261121",
+     "datetime": "2026-11-21T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20261121/red",
+     "nir_href": "SYNTHETIC_S2_20261121/nir",
+     "scl_href": "SYNTHETIC_S2_20261121/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    },
+    {
+     "scene_id": "SYNTHETIC_S2_20261126",
+     "datetime": "2026-11-26T05:15:00Z",
+     "tile": null,
+     "platform": "synthetic",
+     "tile_cloud_cover_percent": 10.0,
+     "processing_baseline": "05.11",
+     "red_href": "SYNTHETIC_S2_20261126/red",
+     "nir_href": "SYNTHETIC_S2_20261126/nir",
+     "scl_href": "SYNTHETIC_S2_20261126/scl",
+     "reflectance_scale": 0.0001,
+     "reflectance_offset": -0.1
+    }
+   ],
+   "masking": {
+    "scl_valid_classes": [
+     4,
+     5,
+     6
+    ],
+    "scl_cloud_classes": [
+     3,
+     8,
+     9,
+     10
+    ],
+    "cloud_dilation_px": 2,
+    "min_valid_pixel_percent": 60.0
+   }
+  },
+  "vegetation": {
+   "method": "median_diff",
+   "earliest_date": "2026-08-03",
+   "latest_date": "2026-11-21",
+   "period_absolute": 0.296,
+   "period_percent": 184.08,
+   "period_trend": "INCREASE",
+   "previous_date": "2026-11-11",
+   "recent_absolute": -0.2903,
+   "recent_percent": -38.86,
+   "pixel_decline_fraction": 0.768,
+   "vegetation_status": "UNUSUAL_DECLINE",
+   "notes": [
+    "NDVI fell between the two most recent clear observations. Possible causes include crop stress, harvest, flooding, or undetected cloud/haze; inspect the field."
+   ],
+   "thresholds": {
+    "decline_abs": -0.1,
+    "increase_abs": 0.1,
+    "pixel_decline": -0.15,
+    "pixel_decline_fraction_flag": 0.25
+   }
+  },
+  "flood": {
+   "status": "LOW",
+   "indicator": 0.0,
+   "method": "s1_rtc_vv_threshold_change",
+   "limitations": [
+    "Sentinel-1 radar screening flags possible surface water from low backscatter; it does not confirm flood damage.",
+    "Flooded fields under a tall or dense crop canopy can appear brighter, not darker, on radar and may be missed.",
+    "Standing water is normal in paddy during puddling and early growth, so a positive screen may reflect managed irrigation rather than flooding."
+   ],
+   "indicator_definition": "Fraction (0-1) of valid field pixels flagged as possible new surface water.",
+   "affected_area_percent": 0.0,
+   "affected_area_ha": 0.0,
+   "standing_water_fraction": 0.0,
+   "valid_pixel_percent": 100.0,
+   "mean_vv_db": -9.47,
+   "target_scene": {
+    "scene_id": "SYNTHETIC_S1_20261125",
+    "datetime": "2026-11-25T00:31:00Z",
+    "platform": "synthetic",
+    "orbit_state": "descending",
+    "relative_orbit": 92,
+    "vv_href": "SYNTHETIC_S1_20261125"
+   },
+   "reference_scenes": [
+    {
+     "scene_id": "SYNTHETIC_S1_20261020",
+     "datetime": "2026-10-20T00:31:00Z",
+     "platform": "synthetic",
+     "orbit_state": "descending",
+     "relative_orbit": 92,
+     "vv_href": "SYNTHETIC_S1_20261020"
+    },
+    {
+     "scene_id": "SYNTHETIC_S1_20261101",
+     "datetime": "2026-11-01T00:31:00Z",
+     "platform": "synthetic",
+     "orbit_state": "descending",
+     "relative_orbit": 92,
+     "vv_href": "SYNTHETIC_S1_20261101"
+    },
+    {
+     "scene_id": "SYNTHETIC_S1_20261113",
+     "datetime": "2026-11-13T00:31:00Z",
+     "platform": "synthetic",
+     "orbit_state": "descending",
+     "relative_orbit": 92,
+     "vv_href": "SYNTHETIC_S1_20261113"
+    }
+   ],
+   "thresholds": {
+    "water_vv_db": -18.0,
+    "change_db": -3.0,
+    "speckle_window_px": 3,
+    "moderate_fraction": 0.1,
+    "high_fraction": 0.3
+   },
+   "error": null
+  },
+  "api_summary": {
+   "field_id": null,
+   "crop": "paddy",
+   "ndvi": {
+    "previous": 0.7471,
+    "previous_date": "2026-11-11",
+    "current": 0.4568,
+    "current_date": "2026-11-21",
+    "change_percent": -38.86
+   },
+   "vegetation_status": "UNUSUAL_DECLINE",
+   "flood_analysis": {
+    "status": "LOW",
+    "affected_area_percent": 0.0
+   },
+   "imagery_quality": "USABLE",
+   "observation_dates": [
+    "2026-08-03",
+    "2026-08-08",
+    "2026-08-18",
+    "2026-08-23",
+    "2026-08-28",
+    "2026-09-07",
+    "2026-09-12",
+    "2026-09-17",
+    "2026-09-22",
+    "2026-09-27",
+    "2026-10-12",
+    "2026-10-17",
+    "2026-10-27",
+    "2026-11-06",
+    "2026-11-11",
+    "2026-11-21"
+   ]
+  },
+  "maps": {
+   "ndvi_latest": {
+    "png": "ndvi_latest.png",
+    "bounds": [
+     [
+      10.779638,
+      79.4196486
+     ],
+     [
+      10.7816395,
+      79.421832
+     ]
+    ],
+    "date": "2026-11-21",
+    "legend": {
+     "type": "continuous",
+     "stops": [
+      [
+       -0.2,
+       "#a50026"
+      ],
+      [
+       0.0,
+       "#d73027"
+      ],
+      [
+       0.2,
+       "#fdae61"
+      ],
+      [
+       0.4,
+       "#fee08b"
+      ],
+      [
+       0.6,
+       "#a6d96a"
+      ],
+      [
+       0.8,
+       "#1a9850"
+      ],
+      [
+       1.0,
+       "#006837"
+      ]
+     ],
+     "masked_colour": "#808080",
+     "masked_label": "cloud/shadow or invalid"
+    }
+   },
+   "ndvi_change": {
+    "png": "ndvi_change.png",
+    "bounds": [
+     [
+      10.779638,
+      79.4196486
+     ],
+     [
+      10.7816395,
+      79.421832
+     ]
+    ],
+    "from_date": "2026-11-11",
+    "to_date": "2026-11-21",
+    "legend": {
+     "type": "continuous",
+     "stops": [
+      [
+       -0.4,
+       "#b2182b"
+      ],
+      [
+       -0.15,
+       "#ef8a62"
+      ],
+      [
+       0.0,
+       "#f7f7f7"
+      ],
+      [
+       0.15,
+       "#7fbf7b"
+      ],
+      [
+       0.4,
+       "#1b7837"
+      ]
+     ],
+     "units": "NDVI difference"
+    }
+   },
+   "surface_water": {
+    "png": "surface_water.png",
+    "bounds": [
+     [
+      10.779638,
+      79.4196486
+     ],
+     [
+      10.7816395,
+      79.421832
+     ]
+    ],
+    "date": "2026-11-25",
+    "legend": {
+     "type": "categorical",
+     "classes": [
+      {
+       "value": 2,
+       "colour": "#92c5de",
+       "label": "standing water, not flagged as new"
+      },
+      {
+       "value": 3,
+       "colour": "#2166ac",
+       "label": "possible new surface water"
+      }
+     ]
+    }
+   }
+  },
+  "runtime_seconds": 0.06
+ },
+ "weather": {
+  "status": "AVAILABLE",
+  "provider": "synthetic-open-meteo",
+  "rainfall_mm": 4.2,
+  "retrieved_at": "2026-11-27",
+  "limitations": [],
+  "temperature_c_mean": 28.9,
+  "humidity_percent_mean": 68.0,
+  "period_start": "2026-11-20",
+  "period_end": "2026-11-27",
+  "forecast_days": 7,
+  "forecast_rainfall_mm": 6.1,
+  "forecast_temperature_c_mean": 29.3,
+  "forecast_humidity_percent_mean": 66.0
+ },
+ "report": {
+  "language": "en",
+  "summary": "Satellite vegetation and context summary for paddy (confidence: HIGH). Review measured indicators and field conditions carefully.",
+  "findings": [
+   {
+    "indicator": "imagery_quality",
+    "observation": "Satellite imagery status is USABLE (valid pixel coverage 100%).",
+    "interpretation": "Observations are usable for general vegetation monitoring.",
+    "observation_date": null
+   },
+   {
+    "indicator": "ndvi",
+    "observation": "Latest NDVI on 2026-11-21: mean NDVI 0.4624, median NDVI 0.4568. Period change: absolute change 0.296, percent change 184.08%.",
+    "interpretation": "Greenness increased over the period for the paddy, consistent with active vegetation growth.",
+    "observation_date": "2026-11-21"
+   },
+   {
+    "indicator": "flood_analysis",
+    "observation": "Surface water / flood screening status: LOW (indicator 0).",
+    "interpretation": "Flood screening did not show strong standing-water signals, though local wet patches remain possible.",
+    "observation_date": null
+   },
+   {
+    "indicator": "weather",
+    "observation": "Historical observed weather (2026-11-20 to 2026-11-27): rainfall 4.2 mm, mean temperature 28.9 C, mean humidity 68%; Weather forecast (next 7 days): forecast rainfall 6.1 mm, forecast mean temperature 29.3 C, forecast mean humidity 66% (source: synthetic-open-meteo).",
+    "interpretation": "Historical weather observations and upcoming forecasts are reported separately. Weather indicators alone do not confirm crop damage; consider rainfall, temperature, and humidity alongside field drainage, irrigation, and direct crop inspection.",
+    "observation_date": "2026-11-27"
+   }
+  ],
+  "confidence": "HIGH",
+  "limitations": [
+   "Cloudy scenes excluded from NDVI (less than 60% clear field pixels): 2026-08-13, 2026-09-02, 2026-10-02, 2026-10-07, 2026-10-22, 2026-11-01, 2026-11-16, 2026-11-26.",
+   "Sentinel-1 radar screening flags possible surface water from low backscatter; it does not confirm flood damage.",
+   "Flooded fields under a tall or dense crop canopy can appear brighter, not darker, on radar and may be missed.",
+   "Standing water is normal in paddy during puddling and early growth, so a positive screen may reflect managed irrigation rather than flooding.",
+   "Synthetic/test data detected — not real field observations."
+  ],
+  "generation_mode": "deterministic",
+  "disclaimers": [
+   "This advisory is based on satellite and weather indicators only and is not a confirmed disease diagnosis.",
+   "Do not apply pesticides, fertilisers, or chemical treatments based solely on this report; consult a local agricultural officer or inspect the field directly."
+  ]
+ },
+ "reports": {
+  "en": {
+   "language": "en",
+   "summary": "Satellite vegetation and context summary for paddy (confidence: HIGH). Review measured indicators and field conditions carefully.",
+   "findings": [
+    {
+     "indicator": "imagery_quality",
+     "observation": "Satellite imagery status is USABLE (valid pixel coverage 100%).",
+     "interpretation": "Observations are usable for general vegetation monitoring.",
+     "observation_date": null
+    },
+    {
+     "indicator": "ndvi",
+     "observation": "Latest NDVI on 2026-11-21: mean NDVI 0.4624, median NDVI 0.4568. Period change: absolute change 0.296, percent change 184.08%.",
+     "interpretation": "Greenness increased over the period for the paddy, consistent with active vegetation growth.",
+     "observation_date": "2026-11-21"
+    },
+    {
+     "indicator": "flood_analysis",
+     "observation": "Surface water / flood screening status: LOW (indicator 0).",
+     "interpretation": "Flood screening did not show strong standing-water signals, though local wet patches remain possible.",
+     "observation_date": null
+    },
+    {
+     "indicator": "weather",
+     "observation": "Historical observed weather (2026-11-20 to 2026-11-27): rainfall 4.2 mm, mean temperature 28.9 C, mean humidity 68%; Weather forecast (next 7 days): forecast rainfall 6.1 mm, forecast mean temperature 29.3 C, forecast mean humidity 66% (source: synthetic-open-meteo).",
+     "interpretation": "Historical weather observations and upcoming forecasts are reported separately. Weather indicators alone do not confirm crop damage; consider rainfall, temperature, and humidity alongside field drainage, irrigation, and direct crop inspection.",
+     "observation_date": "2026-11-27"
+    }
+   ],
+   "confidence": "HIGH",
+   "limitations": [
+    "Cloudy scenes excluded from NDVI (less than 60% clear field pixels): 2026-08-13, 2026-09-02, 2026-10-02, 2026-10-07, 2026-10-22, 2026-11-01, 2026-11-16, 2026-11-26.",
+    "Sentinel-1 radar screening flags possible surface water from low backscatter; it does not confirm flood damage.",
+    "Flooded fields under a tall or dense crop canopy can appear brighter, not darker, on radar and may be missed.",
+    "Standing water is normal in paddy during puddling and early growth, so a positive screen may reflect managed irrigation rather than flooding.",
+    "Synthetic/test data detected — not real field observations."
+   ],
+   "generation_mode": "deterministic",
+   "disclaimers": [
+    "This advisory is based on satellite and weather indicators only and is not a confirmed disease diagnosis.",
+    "Do not apply pesticides, fertilisers, or chemical treatments based solely on this report; consult a local agricultural officer or inspect the field directly."
+   ]
+  },
+  "ta": {
+   "language": "ta",
+   "summary": "paddy பற்றிய செயற்கைக்கோள் மற்றும் வானிலை சுருக்கம் (நம்பகத்தன்மை: HIGH).",
+   "findings": [
+    {
+     "indicator": "imagery_quality",
+     "observation": "செயற்கைக்கோள் பட நிலை: USABLE (செல்லுபடியாகும் பிக்சல் அளவு 100%).",
+     "interpretation": "பொதுவான பயிர் பசுமை கண்காணிப்பிற்கு படம் பயன்படக்கூடியதாக உள்ளது.",
+     "observation_date": null
+    },
+    {
+     "indicator": "ndvi",
+     "observation": "2026-11-21 அன்று NDVI அளவீடு: சராசரி NDVI 0.4624, நடுநிலை NDVI 0.4568. கால மாற்றம்: மாற்றம் 0.296, சதவீத மாற்றம் 184.08%.",
+     "interpretation": "paddy பசுமை அளவு அதிகரித்துள்ளது; இது பயிர் வளர்ச்சியைக் காட்டலாம்.",
+     "observation_date": "2026-11-21"
+    },
+    {
+     "indicator": "flood_analysis",
+     "observation": "நீர் தேக்க / வெள்ள ஆய்வு நிலை: LOW (குறிகாட்டி 0).",
+     "interpretation": "பெரிய அளவிலான நீர் தேக்க அறிகுறி தெரியவில்லை; எனினும் உள்ளூர் ஈரப்பதத்தைச் சரிபார்க்கவும்.",
+     "observation_date": null
+    },
+    {
+     "indicator": "weather",
+     "observation": "கடந்த கால வானிலை: மழை 4.2 mm, சராசரி வெப்பநிலை 28.9 C, சராசரி ஈரப்பதம் 68%; வானிலை முன்னறிவிப்பு: மழை முன்னறிவிப்பு 6.1 mm, வெப்பநிலை முன்னறிவிப்பு 29.3 C, ஈரப்பதம் முன்னறிவிப்பு 66%.",
+     "interpretation": "கடந்த கால வானிலையும் வரவிருக்கும் முன்னறிவிப்பும் தனித்தனியாகக் காட்டப்பட்டுள்ளன. வானிலை தரவு மட்டும் பயிர் சேதத்தை உறுதிப்படுத்தாது; மழை, வெப்பநிலை மற்றும் ஈரப்பதத்தை வயலின் வடிகால், நீர்ப்பாசனம் மற்றும் நேரடி வயல் ஆய்வுடன் சேர்த்துப் பார்க்கவும்.",
+     "observation_date": "2026-11-27"
+    }
+   ],
+   "confidence": "HIGH",
+   "limitations": [
+    "Cloudy scenes excluded from NDVI (less than 60% clear field pixels): 2026-08-13, 2026-09-02, 2026-10-02, 2026-10-07, 2026-10-22, 2026-11-01, 2026-11-16, 2026-11-26.",
+    "Sentinel-1 radar screening flags possible surface water from low backscatter; it does not confirm flood damage.",
+    "Flooded fields under a tall or dense crop canopy can appear brighter, not darker, on radar and may be missed.",
+    "Standing water is normal in paddy during puddling and early growth, so a positive screen may reflect managed irrigation rather than flooding.",
+    "Synthetic/test data detected — not real field observations."
+   ],
+   "generation_mode": "deterministic",
+   "disclaimers": [
+    "இந்த அறிக்கை செயற்கைக்கோள் மற்றும் வானிலை குறிகாட்டிகளின் அடிப்படையில் மட்டுமே உருவாக்கப்பட்டது; இது உறுதிப்படுத்தப்பட்ட நோய் கண்டறிதல் அல்ல.",
+    "இந்த அறிக்கையின் அடிப்படையில் மட்டும் பூச்சிக்கொல்லி, உரம் அல்லது ரசாயன மருந்துகளைப் பயன்படுத்த வேண்டாம்; வயலை நேரில் ஆய்வு செய்து உள்ளூர் வேளாண் அலுவலரை அணுகவும்."
+   ]
+  }
+ },
+ "sources": [
+  "SYNTHETIC_S2_20260803",
+  "SYNTHETIC_S2_20260808",
+  "SYNTHETIC_S2_20260818",
+  "SYNTHETIC_S2_20260823",
+  "SYNTHETIC_S2_20260828",
+  "SYNTHETIC_S2_20260907",
+  "SYNTHETIC_S2_20260912",
+  "SYNTHETIC_S2_20260917",
+  "SYNTHETIC_S2_20260922",
+  "SYNTHETIC_S2_20260927",
+  "SYNTHETIC_S2_20261012",
+  "SYNTHETIC_S2_20261017",
+  "SYNTHETIC_S2_20261027",
+  "SYNTHETIC_S2_20261106",
+  "SYNTHETIC_S2_20261111",
+  "SYNTHETIC_S2_20261121",
+  "SYNTHETIC_S1_20261125",
+  "SYNTHETIC_S1_20261020",
+  "SYNTHETIC_S1_20261101",
+  "SYNTHETIC_S1_20261113"
+ ],
+ "validation_warnings": [
+  "Synthetic/test data detected — not real field observations.",
+  "LLM unavailable (No verified LLM provider configured.); used deterministic fallback."
+ ]
+}

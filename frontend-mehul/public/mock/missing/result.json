@@ -1,0 +1,308 @@
+{
+ "job_id": "demo-missing",
+ "status": "PARTIAL",
+ "stage": "COMPLETED",
+ "updated_at": "2026-11-27T10:00:00Z",
+ "maps_base_url": "mock/missing/",
+ "evidence": {
+  "job_id": "demo-missing",
+  "crop": "paddy",
+  "language": "en",
+  "imagery_quality": {
+   "status": "UNAVAILABLE",
+   "valid_pixel_percent": null,
+   "limitations": [
+    "No Sentinel-2 Level-2A scenes were found for this field from 2026-08-01 to 2026-11-27."
+   ]
+  },
+  "ndvi": {
+   "observations": [],
+   "change": null
+  },
+  "flood_analysis": {
+   "status": "NOT_ANALYSED",
+   "indicator": null,
+   "method": null,
+   "limitations": [
+    "No Sentinel-1 acquisition covered this field between 2026-08-01 and 2026-11-27; radar screening was not performed."
+   ]
+  },
+  "weather": {
+   "status": "AVAILABLE",
+   "provider": "synthetic-open-meteo",
+   "rainfall_mm": 18.0,
+   "retrieved_at": "2026-11-27",
+   "limitations": [],
+   "temperature_c_mean": 27.4,
+   "humidity_percent_mean": 80.0,
+   "period_start": "2026-11-20",
+   "period_end": "2026-11-27",
+   "forecast_days": 7,
+   "forecast_rainfall_mm": 12.3,
+   "forecast_temperature_c_mean": 27.6,
+   "forecast_humidity_percent_mean": 79.0
+  },
+  "provenance": {
+   "generated_at": "2026-11-28T17:32:55Z",
+   "processing_version": "0.1.0",
+   "sources": []
+  },
+  "field_location": {
+   "latitude": 10.78065,
+   "longitude": 79.42075
+  },
+  "date_range": {
+   "start": "2026-08-01",
+   "end": "2026-11-27"
+  }
+ },
+ "details": {
+  "job_id": "demo-missing",
+  "processing_version": "0.1.0",
+  "field": {
+   "area_ha": 2.359,
+   "centroid": {
+    "latitude": 10.78065,
+    "longitude": 79.42075
+   },
+   "utm_crs": "EPSG:32644",
+   "grid": {
+    "width": 24,
+    "height": 22,
+    "resolution_m": 10.0,
+    "field_pixels": 224
+   }
+  },
+  "period": {
+   "start": "2026-08-01",
+   "end": "2026-11-27"
+  },
+  "catalogues": {
+   "sentinel2": "synthetic-s2",
+   "sentinel1": "synthetic-s1"
+  },
+  "sentinel2": {
+   "scenes_found": 0,
+   "scenes_usable": 0,
+   "catalogue_error": null,
+   "timeline": [],
+   "scenes": [],
+   "masking": {
+    "scl_valid_classes": [
+     4,
+     5,
+     6
+    ],
+    "scl_cloud_classes": [
+     3,
+     8,
+     9,
+     10
+    ],
+    "cloud_dilation_px": 2,
+    "min_valid_pixel_percent": 60.0
+   }
+  },
+  "vegetation": {
+   "method": null,
+   "earliest_date": null,
+   "latest_date": null,
+   "period_absolute": null,
+   "period_percent": null,
+   "period_trend": "INSUFFICIENT_DATA",
+   "previous_date": null,
+   "recent_absolute": null,
+   "recent_percent": null,
+   "pixel_decline_fraction": null,
+   "vegetation_status": "INSUFFICIENT_DATA",
+   "notes": [
+    "Fewer than two usable observations; change cannot be computed."
+   ],
+   "thresholds": {
+    "decline_abs": -0.1,
+    "increase_abs": 0.1,
+    "pixel_decline": -0.15,
+    "pixel_decline_fraction_flag": 0.25
+   }
+  },
+  "flood": {
+   "status": "NOT_ANALYSED",
+   "indicator": null,
+   "method": null,
+   "limitations": [
+    "No Sentinel-1 acquisition covered this field between 2026-08-01 and 2026-11-27; radar screening was not performed."
+   ],
+   "indicator_definition": "Fraction (0-1) of valid field pixels flagged as possible new surface water.",
+   "affected_area_percent": null,
+   "affected_area_ha": null,
+   "standing_water_fraction": null,
+   "valid_pixel_percent": null,
+   "mean_vv_db": null,
+   "target_scene": null,
+   "reference_scenes": [],
+   "thresholds": {
+    "water_vv_db": -18.0,
+    "change_db": -3.0,
+    "speckle_window_px": 3,
+    "moderate_fraction": 0.1,
+    "high_fraction": 0.3
+   },
+   "error": null
+  },
+  "api_summary": {
+   "field_id": null,
+   "crop": "paddy",
+   "ndvi": {
+    "previous": null,
+    "previous_date": null,
+    "current": null,
+    "current_date": null,
+    "change_percent": null
+   },
+   "vegetation_status": "INSUFFICIENT_DATA",
+   "flood_analysis": {
+    "status": "NOT_ANALYSED",
+    "affected_area_percent": null
+   },
+   "imagery_quality": "UNAVAILABLE",
+   "observation_dates": []
+  },
+  "maps": {},
+  "runtime_seconds": 0.0
+ },
+ "weather": {
+  "status": "AVAILABLE",
+  "provider": "synthetic-open-meteo",
+  "rainfall_mm": 18.0,
+  "retrieved_at": "2026-11-27",
+  "limitations": [],
+  "temperature_c_mean": 27.4,
+  "humidity_percent_mean": 80.0,
+  "period_start": "2026-11-20",
+  "period_end": "2026-11-27",
+  "forecast_days": 7,
+  "forecast_rainfall_mm": 12.3,
+  "forecast_temperature_c_mean": 27.6,
+  "forecast_humidity_percent_mean": 79.0
+ },
+ "report": {
+  "language": "en",
+  "summary": "Inconclusive satellite advisory for paddy: usable satellite NDVI observations were not available.",
+  "findings": [
+   {
+    "indicator": "imagery_quality",
+    "observation": "Satellite imagery status is UNAVAILABLE (valid pixel coverage unavailable).",
+    "interpretation": "Cloud cover, stale timing, or missing imagery limits what can be concluded from satellite data.",
+    "observation_date": null
+   },
+   {
+    "indicator": "ndvi",
+    "observation": "No valid NDVI values were measured.",
+    "interpretation": "Vegetation condition cannot be assessed from satellite imagery at this time.",
+    "observation_date": null
+   },
+   {
+    "indicator": "weather",
+    "observation": "Historical observed weather (2026-11-20 to 2026-11-27): rainfall 18 mm, mean temperature 27.4 C, mean humidity 80%; Weather forecast (next 7 days): forecast rainfall 12.3 mm, forecast mean temperature 27.6 C, forecast mean humidity 79% (source: synthetic-open-meteo).",
+    "interpretation": "Historical weather observations and upcoming forecasts are reported separately. Weather indicators alone do not confirm crop damage; consider rainfall, temperature, and humidity alongside field drainage, irrigation, and direct crop inspection.",
+    "observation_date": "2026-11-27"
+   }
+  ],
+  "confidence": "INSUFFICIENT",
+  "limitations": [
+   "No Sentinel-2 Level-2A scenes were found for this field from 2026-08-01 to 2026-11-27.",
+   "No Sentinel-1 acquisition covered this field between 2026-08-01 and 2026-11-27; radar screening was not performed.",
+   "Satellite imagery status is UNAVAILABLE; results may be incomplete.",
+   "No NDVI observations were available in the selected period.",
+   "Synthetic/test data detected — not real field observations."
+  ],
+  "generation_mode": "deterministic",
+  "disclaimers": [
+   "This advisory is based on satellite and weather indicators only and is not a confirmed disease diagnosis.",
+   "Do not apply pesticides, fertilisers, or chemical treatments based solely on this report; consult a local agricultural officer or inspect the field directly."
+  ]
+ },
+ "reports": {
+  "en": {
+   "language": "en",
+   "summary": "Inconclusive satellite advisory for paddy: usable satellite NDVI observations were not available.",
+   "findings": [
+    {
+     "indicator": "imagery_quality",
+     "observation": "Satellite imagery status is UNAVAILABLE (valid pixel coverage unavailable).",
+     "interpretation": "Cloud cover, stale timing, or missing imagery limits what can be concluded from satellite data.",
+     "observation_date": null
+    },
+    {
+     "indicator": "ndvi",
+     "observation": "No valid NDVI values were measured.",
+     "interpretation": "Vegetation condition cannot be assessed from satellite imagery at this time.",
+     "observation_date": null
+    },
+    {
+     "indicator": "weather",
+     "observation": "Historical observed weather (2026-11-20 to 2026-11-27): rainfall 18 mm, mean temperature 27.4 C, mean humidity 80%; Weather forecast (next 7 days): forecast rainfall 12.3 mm, forecast mean temperature 27.6 C, forecast mean humidity 79% (source: synthetic-open-meteo).",
+     "interpretation": "Historical weather observations and upcoming forecasts are reported separately. Weather indicators alone do not confirm crop damage; consider rainfall, temperature, and humidity alongside field drainage, irrigation, and direct crop inspection.",
+     "observation_date": "2026-11-27"
+    }
+   ],
+   "confidence": "INSUFFICIENT",
+   "limitations": [
+    "No Sentinel-2 Level-2A scenes were found for this field from 2026-08-01 to 2026-11-27.",
+    "No Sentinel-1 acquisition covered this field between 2026-08-01 and 2026-11-27; radar screening was not performed.",
+    "Satellite imagery status is UNAVAILABLE; results may be incomplete.",
+    "No NDVI observations were available in the selected period.",
+    "Synthetic/test data detected — not real field observations."
+   ],
+   "generation_mode": "deterministic",
+   "disclaimers": [
+    "This advisory is based on satellite and weather indicators only and is not a confirmed disease diagnosis.",
+    "Do not apply pesticides, fertilisers, or chemical treatments based solely on this report; consult a local agricultural officer or inspect the field directly."
+   ]
+  },
+  "ta": {
+   "language": "ta",
+   "summary": "paddy பற்றிய செயற்கைக்கோள் அறிக்கை: போதுமான NDVI தரவு இல்லாததால் முடிவு எடுக்க முடியவில்லை.",
+   "findings": [
+    {
+     "indicator": "imagery_quality",
+     "observation": "செயற்கைக்கோள் பட நிலை: UNAVAILABLE (செல்லுபடியாகும் பிக்சல் அளவு கிடைக்கவில்லை).",
+     "interpretation": "மேக மூட்டம், பழைய படம் அல்லது தரவு இல்லாமை காரணமாக முடிவுகள் வரம்பிற்குட்பட்டவை.",
+     "observation_date": null
+    },
+    {
+     "indicator": "ndvi",
+     "observation": "செல்லுபடியாகும் NDVI அளவீடுகள் கிடைக்கவில்லை.",
+     "interpretation": "செயற்கைக்கோள் தரவிலிருந்து பயிர் நிலையை தற்போது மதிப்பிட முடியவில்லை.",
+     "observation_date": null
+    },
+    {
+     "indicator": "weather",
+     "observation": "கடந்த கால வானிலை: மழை 18 mm, சராசரி வெப்பநிலை 27.4 C, சராசரி ஈரப்பதம் 80%; வானிலை முன்னறிவிப்பு: மழை முன்னறிவிப்பு 12.3 mm, வெப்பநிலை முன்னறிவிப்பு 27.6 C, ஈரப்பதம் முன்னறிவிப்பு 79%.",
+     "interpretation": "கடந்த கால வானிலையும் வரவிருக்கும் முன்னறிவிப்பும் தனித்தனியாகக் காட்டப்பட்டுள்ளன. வானிலை தரவு மட்டும் பயிர் சேதத்தை உறுதிப்படுத்தாது; மழை, வெப்பநிலை மற்றும் ஈரப்பதத்தை வயலின் வடிகால், நீர்ப்பாசனம் மற்றும் நேரடி வயல் ஆய்வுடன் சேர்த்துப் பார்க்கவும்.",
+     "observation_date": "2026-11-27"
+    }
+   ],
+   "confidence": "INSUFFICIENT",
+   "limitations": [
+    "No Sentinel-2 Level-2A scenes were found for this field from 2026-08-01 to 2026-11-27.",
+    "No Sentinel-1 acquisition covered this field between 2026-08-01 and 2026-11-27; radar screening was not performed.",
+    "செயற்கைக்கோள் படத்தின் நிலை UNAVAILABLE ஆகும்; முடிவுகள் முழுமையற்றதாக இருக்கலாம்.",
+    "தேர்ந்தெடுக்கப்பட்ட காலத்தில் NDVI அளவீடுகள் எதுவும் கிடைக்கவில்லை.",
+    "Synthetic/test data detected — not real field observations."
+   ],
+   "generation_mode": "deterministic",
+   "disclaimers": [
+    "இந்த அறிக்கை செயற்கைக்கோள் மற்றும் வானிலை குறிகாட்டிகளின் அடிப்படையில் மட்டுமே உருவாக்கப்பட்டது; இது உறுதிப்படுத்தப்பட்ட நோய் கண்டறிதல் அல்ல.",
+    "இந்த அறிக்கையின் அடிப்படையில் மட்டும் பூச்சிக்கொல்லி, உரம் அல்லது ரசாயன மருந்துகளைப் பயன்படுத்த வேண்டாம்; வயலை நேரில் ஆய்வு செய்து உள்ளூர் வேளாண் அலுவலரை அணுகவும்."
+   ]
+  }
+ },
+ "sources": [],
+ "validation_warnings": [
+  "Imagery quality is UNAVAILABLE; conclusions will be limited.",
+  "No NDVI observations supplied.",
+  "Synthetic/test data detected — not real field observations.",
+  "LLM unavailable (No verified LLM provider configured.); used deterministic fallback."
+ ]
+}
