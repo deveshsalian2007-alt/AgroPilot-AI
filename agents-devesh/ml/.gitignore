@@ -5,3 +5,25 @@ data/LabelHand/
 *.tif.tmp
 # Local PyTorch wheel (multi-GB)
 wheelhouse/
+
+# Generated inference outputs
+outputs/
+
+# Experimental checkpoints - retain locally
+checkpoints/exp1_no_aug/
+checkpoints/exp2_augmented/
+checkpoints/exp3_multimodal_s1s2/
+checkpoints/exp3_seed7/
+checkpoints/exp4_multimodal_s1s2_no_validity/
+checkpoints/exp4_seed7/
+
+# Generated inference outputs
+outputs/
+
+# Experimental checkpoints - retain locally
+checkpoints/exp1_no_aug/
+checkpoints/exp2_augmented/
+checkpoints/exp3_multimodal_s1s2/
+checkpoints/exp3_seed7/
+checkpoints/exp4_multimodal_s1s2_no_validity/
+checkpoints/exp4_seed7/

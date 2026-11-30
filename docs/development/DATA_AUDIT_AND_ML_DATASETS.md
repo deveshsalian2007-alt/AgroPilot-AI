@@ -79,3 +79,8 @@ Method: official GCS listing + downloads, then `agents-devesh/ml/validate_s2_pip
 - **NDVI** (TOA): finite range −0.597 … 0.886 across all chips, all within [−1, 1].
 - **Split leakage**: the multimodal dataset reuses the official CSVs and the exact S1 chip lists; S2 normalisation constants were fitted on the train split only.
 - **Limitations**: TOA (not L2A) NDVI; heuristic cloud mask without shadow detection; ≤ 2-day S1/S2 offset; hand labels were made with optical imagery, so optical inputs may look more helpful on this benchmark than under real monsoon cloud.
+
+### 5.1 Exp 3 data note (2026-11-29)
+
+- S2-invalid labelled pixels: train 4,740,029 / 57,303,412 (8.3%), valid 1,544,478 / 20,294,734 (7.6%). In validation, 51% of S2-invalid pixels come from 3 cirrus-covered Paraguay chips and most of the rest from Pakistan chips, so S2-invalid metrics describe essentially two events.
+- Exp 3 is worse than S1-only on those pixels (IoU 0.3764 vs 0.4702). Any production use of optical inputs must handle cloudy observations explicitly (routing or S1 fallback), and Indian monsoon conditions are not represented by this benchmark.
