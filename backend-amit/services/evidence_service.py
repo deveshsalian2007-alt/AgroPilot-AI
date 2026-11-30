@@ -5,6 +5,7 @@ geospatial module (Member 2) is not ready. The agent adds a visible 'synthetic
 data' notice to every report, so this is never presented as real. When real
 data exists, replace _geospatial_part() only; nothing else changes.
 """
+import copy
 import os
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
@@ -26,8 +27,12 @@ def _geospatial_part(job_id: str, crop: str) -> Dict[str, Any]:
     return evidence
 
 
-def build_evidence(job_id: str, crop: str, latitude: float, longitude: float) -> Dict[str, Any]:
-    evidence = _geospatial_part(job_id, crop)
+def build_evidence(job_id: str, crop: str, latitude: float, longitude: float,
+                   geo_evidence: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """geo_evidence: the live engine's evidence (GEOSPATIAL_MODE=live). None = synthetic fixture."""
+    evidence = copy.deepcopy(geo_evidence) if geo_evidence is not None else _geospatial_part(job_id, crop)
+    evidence.pop("language", None)   # language is added per run by agent_service
+    evidence.setdefault("provenance", {}).setdefault("sources", [])
 
     if os.getenv("WEATHER_ENABLED", "true").lower() == "true":
         # No dates given -> last 7 days + 5-day forecast (matches 'rainfall in 7 days').

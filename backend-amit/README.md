@@ -11,6 +11,8 @@ pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
+Request/response schema for arbitrary farms, jobs and stages: `docs/DYNAMIC_FIELD_API.md`.
+
 Real request against the real Sentinel-1 demo field (PowerShell: use `curl.exe`):
 
 ```bash
@@ -29,7 +31,12 @@ curl -s -o map.png localhost:8000/api/results/<job_id>/maps/sigma0_threshold
 | Variable | Default | Meaning |
 |---|---|---|
 | `ALLOWED_ORIGINS` | `http://localhost:5173,http://localhost:3000` | Comma-separated browser origins allowed by CORS. Add the deployed frontend URL. Do not also enable CORS on the Function URL / API Gateway (duplicate headers break browsers). |
-| `GEOSPATIAL_MODE` | `fixture` | Only `fixture` (labelled SYNTHETIC NDVI + gamma0) works; the live engine needs rasterio and is not wired yet. |
+| `GEOSPATIAL_MODE` | `fixture` | `fixture` = labelled SYNTHETIC NDVI + gamma0. `live` = Snehendu's `agropilot_geo.analyse_field` for any polygon (needs rasterio, so a worker container; never falls back to fixture: job FAILED `GEOSPATIAL_ENGINE_UNAVAILABLE`). |
+| `GEOSPATIAL_ENGINE_PATH` | unset | Folder that contains `agropilot_geo` when it is not pip-installed (e.g. `.../geospatial-snehendu`). |
+| `JOB_MODE` | `sync` | `sync`: POST runs the job and returns 200 + final status (v1). `async`: POST returns 202 `QUEUED`; poll `GET /api/analyze/{id}`. Use async for live mode (30 s to minutes). |
+| `JOB_DISPATCHER` | `local` | async only. `local` = background thread (development only, not on Lambda). `sqs` = not implemented yet (returns 503). |
+| `JOB_LEASE_SECONDS` | `900` | How long a worker owns a job before another may take it over (crashed worker). |
+| `ARTIFACTS_DIR` | system temp `/agropilot-artifacts` | Per-job engine outputs and map PNGs (S3 later). |
 | `S1_RESULTS_DIR` | unset (off) | Folder of precomputed REAL S1 sigma0 runs (`result.json` per run). Used only when the request polygon matches a run's boundary and the acquisition date is inside the period. Relative paths are relative to this folder; on Lambda use `s1_results` with `build_lambda.py --s1-results`. |
 | `WEATHER_ENABLED` | `true` | Open-Meteo, fetched once per job; failure gives `UNAVAILABLE`, not an error. |
 | `STORAGE_BACKEND` / `JOBS_TABLE` | `memory` / `agropilot-jobs` | `dynamodb` on Lambda (in-memory jobs vanish between Lambda instances). |

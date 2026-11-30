@@ -4,8 +4,8 @@ Pydantic checks types automatically. If the frontend sends a wrong type or an
 unsupported crop, FastAPI rejects it BEFORE our code runs (HTTP 422).
 """
 import re
-from datetime import date, datetime, timezone
-from typing import List, Literal, Optional
+from datetime import date, datetime, timedelta, timezone
+from typing import List, Literal, Optional, Tuple
 
 from pydantic import AliasChoices, BaseModel, Field, field_validator, model_validator
 
@@ -14,6 +14,7 @@ from pydantic import AliasChoices, BaseModel, Field, field_validator, model_vali
 # is a 422 here instead of a failed job later.
 MIN_START_DATE = date(2017, 3, 28)   # Sentinel-2 Level-2A coverage starts here
 MAX_PERIOD_DAYS = 400                # (end - start).days may be at most this
+DEFAULT_PERIOD_DAYS = 90             # used when the request has no analysis period (decision: Mehul)
 _ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -74,6 +75,31 @@ class AnalysisPeriod(BaseModel):
         return self
 
 
+class FarmMetadata(BaseModel):
+    """Optional farmer-supplied context. Stored and echoed in the result; it never
+    changes a satellite number (the measured area always comes from the polygon)."""
+    model_config = {"extra": "forbid"}
+
+    name: Optional[str] = Field(default=None, max_length=80)
+    district: Optional[str] = Field(default=None, max_length=80)
+    sowing_date: Optional[date] = None
+    irrigation: Optional[Literal["canal", "borewell", "tank", "rainfed", "other", "unknown"]] = None
+    declared_area_ha: Optional[float] = Field(default=None, gt=0, le=10000)
+
+    @field_validator("sowing_date", mode="before")
+    @classmethod
+    def iso_sowing_date(cls, value, info):
+        if value is None:
+            return None
+        return AnalysisPeriod.iso_date_only(value, info)
+
+    @model_validator(mode="after")
+    def sowing_not_in_future(self):
+        if self.sowing_date and self.sowing_date > utc_today():
+            raise ValueError(f"The sowing date ({self.sowing_date}) is in the future.")
+        return self
+
+
 class AnalyzeRequest(BaseModel):
     # Only letters, digits, _ and - : keeps IDs safe to store and log.
     field_id: str = Field(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
@@ -82,6 +108,14 @@ class AnalyzeRequest(BaseModel):
     geometry: GeoJSONPolygon = Field(validation_alias=AliasChoices("geometry", "field"))
     analysis_period: Optional[AnalysisPeriod] = Field(
         default=None, validation_alias=AliasChoices("analysis_period", "date_range"))
+    farm: Optional[FarmMetadata] = None
+
+    def effective_period(self) -> Tuple[date, date, str]:
+        """(start, end, source). source is REQUEST, or DEFAULT = last DEFAULT_PERIOD_DAYS days to today (UTC)."""
+        if self.analysis_period:
+            return self.analysis_period.start, self.analysis_period.end, "REQUEST"
+        end = utc_today()
+        return end - timedelta(days=DEFAULT_PERIOD_DAYS), end, "DEFAULT"
 
     @model_validator(mode="before")
     @classmethod

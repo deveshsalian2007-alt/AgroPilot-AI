@@ -150,12 +150,16 @@ class TestFailedAndMissingJobs(_Base):
         self.assertEqual(res["error"]["code"], "INVALID_EVIDENCE_PAYLOAD")
         self.assertTrue(any("Synthetic" in d for d in res["error"]["details"]))
 
-    def test_unimplemented_geospatial_mode_fails_safely(self):
-        with mock.patch.dict(os.environ, {"GEOSPATIAL_MODE": "live"}):
+    def test_live_mode_without_engine_fails_safely(self):
+        # agropilot_geo is not installed in the API test environment: the job must FAIL with a
+        # specific code, and must NOT fall back to synthetic fixture data.
+        from services import geospatial_service
+        geospatial_service._engine_cache.clear()
+        with mock.patch.dict(os.environ, {"GEOSPATIAL_MODE": "live", "GEOSPATIAL_ENGINE_PATH": ""}):
             job_id = self.analyze(VALID).json()["job_id"]
         res = self.client.get(f"/api/results/{job_id}").json()
         self.assertEqual(res["job_status"], "FAILED")
-        self.assertEqual(res["error"]["code"], "INTERNAL_ERROR")
+        self.assertEqual(res["error"]["code"], "GEOSPATIAL_ENGINE_UNAVAILABLE")
         self.assertIsNone(res["evidence"])
         self.assertIsNone(res["agent_results"])
 

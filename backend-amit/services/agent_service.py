@@ -46,6 +46,10 @@ _SYNTHETIC_SUMMARY = {
 # used by the agent only for that fallback, so it is left out of the agent's copy.
 # The stored job evidence keeps it.
 _BACKEND_OWNED_KEYS = ("field_location",)
+# The agent scans the WHOLE payload for "synthetic"/"mock"/"fixture" markers (agents-devesh
+# reply, 2026-11-30), so the live engine's extra keys (date_range, field_location, ...) are
+# not forwarded: the agent receives exactly its contract keys.
+AGENT_KEYS = ("job_id", "crop", "imagery_quality", "ndvi", "flood_analysis", "weather", "provenance")
 
 
 def run_for_languages(evidence: Dict[str, Any], languages: Iterable[str] = ("en", "ta"),
@@ -54,7 +58,7 @@ def run_for_languages(evidence: Dict[str, Any], languages: Iterable[str] = ("en"
 
     Returns {"en": AgentResult.to_dict(), "ta": AgentResult.to_dict()} untouched.
     """
-    agent_evidence = {k: v for k, v in evidence.items() if k not in _BACKEND_OWNED_KEYS}
+    agent_evidence = {k: v for k, v in evidence.items() if k in AGENT_KEYS and k not in _BACKEND_OWNED_KEYS}
     results: Dict[str, Dict[str, Any]] = {}
     for lang in languages:
         payload = {**agent_evidence, "language": lang}   # copy; do not change the original
