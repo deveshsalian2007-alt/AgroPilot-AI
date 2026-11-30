@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Atkinson Hyperlegible", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-tamil: "Noto Sans Tamil", "Atkinson Hyperlegible", sans-serif;
+
+  --color-paddy-950: #102a18;
+  --color-paddy-900: #163a22;
+  --color-paddy-800: #1f4d2b;
+  --color-paddy-700: #2b6338;
+  --color-paddy-100: #dfe9d3;
+  --color-sprout: #8dbf4a;
+  --color-sprout-soft: #e7f1d6;
+  --color-silt: #f2f4ec;
+  --color-silt-200: #e3e8d8;
+  --color-silt-300: #cfd6c1;
+  --color-ink: #1a231c;
+  --color-monsoon: #3e5560;
+  --color-monsoon-soft: #e4eaec;
+  --color-water: #2166ac;
+  --color-water-soft: #dde9f5;
+  --color-turmeric: #a8740b;
+  --color-turmeric-soft: #f8edd2;
+  --color-decline: #b4322a;
+  --color-decline-soft: #f6e0dd;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-silt font-sans text-ink antialiased;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  :lang(ta) body, [lang="ta"] { font-family: var(--font-tamil); }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+  :focus-visible { outline: 3px solid var(--color-sprout); outline-offset: 2px; border-radius: 6px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-paddy-800 px-5 py-3 font-display text-[17px] font-semibold text-white transition-colors hover:bg-paddy-900 disabled:bg-silt-300 disabled:text-paddy-900/50;
+  }
+  .btn-quiet {
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-silt-300 bg-white px-3 py-2 text-sm font-bold text-paddy-900 transition-colors hover:border-paddy-700 disabled:opacity-50;
+  }
+  .btn-text {
+    @apply inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-bold text-paddy-800 underline-offset-4 hover:underline;
+  }
+  .field-label { @apply mb-1 block text-sm font-bold text-paddy-900; }
+  .input {
+    @apply block w-full rounded-lg border border-silt-300 bg-white px-3 py-2.5 text-[15px] text-ink focus:border-paddy-700 focus:outline-none focus:ring-2 focus:ring-sprout/50 disabled:bg-silt;
+  }
+  .panel { @apply rounded-2xl bg-white p-4 ring-1 ring-silt-200; }
+  .panel-title { @apply mb-3 font-display text-[17px] font-semibold text-paddy-950; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+/* Satellite rasters are 10 m pixels: show them crisp, as measured. */
+.leaflet-image-layer.raster { image-rendering: pixelated; }
+.leaflet-container { font-family: inherit; background: #20302a; }
+.leaflet-control-layers, .leaflet-bar { border: none !important; box-shadow: 0 1px 4px rgb(16 42 24 / 0.25) !important; }
+
+/* Cloud-hidden pass: diagonal hatch, readable without colour */
+.hatch {
+  background-image: repeating-linear-gradient(135deg, #b8c0b4 0 3px, #e6e9e2 3px 6px);
+}
+
+@keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
+.reveal { animation: reveal 600ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .animate-spin { animation: none !important; }
+}
+
+@media print {
+  .no-print, .leaflet-container { display: none !important; }
+  body, #root { background: white; height: auto; }
+  .print-full { width: 100% !important; max-width: none !important; overflow: visible !important; height: auto !important; border: none !important; }
+}
