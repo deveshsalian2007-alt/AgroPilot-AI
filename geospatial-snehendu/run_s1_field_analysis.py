@@ -8,7 +8,12 @@
 
 Optional:
   --ml-mask water_mask.tif --ml-prob probability.tif --ml-result ml_result.json   (Devesh's ML adapter output)
-  --prev-vv ... --prev-vh ... --prev-metadata ... [--prev-ml-mask ...]            (earlier, same-orbit image)
+  --prev-vv ... --prev-vh ... --prev-metadata ...                                 (earlier, same-orbit image)
+  --prev-ml-mask ... --prev-ml-result ... [--prev-ml-prob ...]                    (ML run on the earlier image)
+
+ML output is used only if ml_result.json shows status COMPLETED, the same product ID, acquisition date/time and
+grid as the VV/VH pair; the before/after ML comparison also needs the same checkpoint and threshold on both
+dates. ML predictions are EXPERIMENTAL. Chip-level numbers (whole raster) are never field-level numbers.
   --field-crs EPSG:32644    if the polygon is not lon/lat and has no GeoJSON "crs" member
 
 Writes <out>/field_<field_id>/ with sentinel1/, field/, water/, maps/ and result.json. No credentials needed.
@@ -43,6 +48,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--prev-vh")
     p.add_argument("--prev-metadata")
     p.add_argument("--prev-ml-mask")
+    p.add_argument("--prev-ml-result", help="ml_result.json of the previous-date ML run (required to compare)")
+    p.add_argument("--prev-ml-prob")
+    p.add_argument("--ml-field-result", help="ml_field_result.json from adapter.run_field (authoritative field ML; "
+                   "its linked chip outputs are used unless --ml-* are given)")
+    p.add_argument("--prev-ml-field-result", help="ml_field_result.json for the previous date")
     p.add_argument("--threshold-db", type=float, default=-18.0)
     a = p.parse_args(argv)
 
@@ -55,12 +65,15 @@ def main(argv: list[str] | None = None) -> int:
             vv=a.vv, vh=a.vh, metadata=a.metadata, field_geometry=geometry, field_crs=a.field_crs,
             field_id=field_id, out_dir=a.out, ml_mask=a.ml_mask, ml_probability=a.ml_prob,
             ml_result=a.ml_result, prev_vv=a.prev_vv, prev_vh=a.prev_vh, prev_metadata=a.prev_metadata,
-            prev_ml_mask=a.prev_ml_mask, threshold_db=a.threshold_db,
+            prev_ml_mask=a.prev_ml_mask, prev_ml_result=a.prev_ml_result, prev_ml_probability=a.prev_ml_prob,
+            ml_field_result=a.ml_field_result, prev_ml_field_result=a.prev_ml_field_result,
+            threshold_db=a.threshold_db,
         )
     except (GeoEngineError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     wa = res.get("water_analysis", {})
+    ml = wa.get("ml_segmentation", {})
     print(json.dumps({
         "status": res["status"],
         "data_provenance": res["acquisition"]["data_provenance"],
@@ -68,7 +81,12 @@ def main(argv: list[str] | None = None) -> int:
         "acquired": res["acquisition"]["acquisition_start"],
         "validation_errors": res["validation"]["errors"],
         "threshold_sigma0_vv": wa.get("threshold_sigma0_vv", {}).get("statistics"),
-        "ml_segmentation": wa.get("ml_segmentation", {}).get("statistics"),
+        "ml_segmentation_EXPERIMENTAL": {
+            "status": ml.get("status"),
+            "field_statistics": ml.get("statistics"),
+            "chip_statistics_NOT_FIELD": ml.get("chip_statistics"),
+            "rejection_reasons": (ml.get("validation") or {}).get("errors"),
+        },
         "temporal_comparison": res.get("temporal_comparison"),
         "warnings": res.get("warnings"),
         "output": str(Path(a.out) / f"field_{field_id}"),

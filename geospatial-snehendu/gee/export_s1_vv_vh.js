@@ -3,12 +3,23 @@
 // Run at https://code.earthengine.google.com (paste, then click "Run").
 // Output goes to your Google Drive folder AgroPilot_S1. No keys or code installs.
 //
-// Dataset: COPERNICUS/S1_GRD. Earth Engine has already applied thermal-noise
-// removal, radiometric calibration (sigma0), terrain correction, and converted
-// to dB (10*log10). Do NOT apply log10 again. No speckle filter is applied.
+// Dataset: COPERNICUS/S1_GRD. Earth Engine has already applied, in order: orbit
+// file, GRD border-noise removal, thermal-noise removal, radiometric calibration
+// to sigma0, terrain correction (orthorectification with the SRTM 30 m DEM;
+// ASTER DEM above 60 deg latitude), and conversion to dB (10*log10).
+// Do NOT apply log10 again. No speckle filter and no radiometric terrain
+// flattening (gamma0) are applied.
+//
+// SAFEGUARD: export tasks are created only when FIELD_VERIFIED is true. Run once
+// with it false, check the yellow field outline on the satellite basemap, then
+// set it to true and Run again.
 // =============================================================================
 
 // ---- 1. Inputs (edit these if you change the field or dates) ----------------
+// Set to true ONLY after checking on the satellite basemap that the yellow
+// outline lies entirely inside one real crop field (no road, building, river,
+// canal or neighbouring plot). Change it back to false whenever `field` changes.
+var FIELD_VERIFIED = false;
 var FIELD_ID = 'demo_field_cauvery_delta_01';
 var field = ee.Geometry.Polygon([[
   [79.4200, 10.7800], [79.4215, 10.7800], [79.4215, 10.7813],
@@ -71,15 +82,22 @@ if (nCovering === 0) {
   print('PREVIOUS scene (same pass + orbit):', hasPrevious ?
         ee.Image(previousCands.first()).get('system:index') : 'none available');
 
-  exportPair(latest, 'latest');
-  if (hasPrevious) { exportPair(ee.Image(previousCands.first()), 'previous'); }
-
   // ---- 5. Map: satellite basemap, VV backscatter, chip and field outlines ---
   Map.setOptions('SATELLITE');
   Map.centerObject(field, 15);
   Map.addLayer(latest.select('VV').clip(region), {min: -25, max: 0}, 'VV sigma0 dB (latest)', false);
   Map.addLayer(ee.Image().paint(region, 0, 2), {palette: ['00ffff']}, 'Exported chip');
   Map.addLayer(ee.Image().paint(field, 0, 3), {palette: ['ffdd00']}, 'Field boundary');
+
+  // ---- 6. Exports: only for a visually verified field ----------------------
+  if (FIELD_VERIFIED !== true) {
+    print('EXPORTS NOT CREATED: FIELD_VERIFIED is false. Check that the yellow outline lies inside ' +
+          'one real field on the satellite basemap, then set FIELD_VERIFIED = true and click Run again.');
+  } else {
+    exportPair(latest, 'latest');
+    if (hasPrevious) { exportPair(ee.Image(previousCands.first()), 'previous'); }
+    print('Export tasks created: open the Tasks tab and click Run on each one.');
+  }
 }
 
 // ---- Export helper: VV.tif and VH.tif on the identical grid + metadata ------
@@ -101,6 +119,7 @@ function exportPair(img, role) {
   });
   var meta = ee.Feature(null, {
     field_id: FIELD_ID,
+    field_verified: FIELD_VERIFIED,
     role: role,
     product_id: img.get('system:index'),
     acquisition_start: ee.Date(img.get('system:time_start')).format("YYYY-MM-dd'T'HH:mm:ss'Z'"),
@@ -113,7 +132,9 @@ function exportPair(img, role) {
     backscatter: 'sigma0',
     units: 'dB',
     source: 'Google Earth Engine COPERNICUS/S1_GRD',
-    gee_preprocessing: 'thermal noise removal; radiometric calibration; terrain correction; 10*log10',
+    gee_preprocessing: 'orbit file; GRD border noise removal; thermal noise removal; radiometric ' +
+                       'calibration to sigma0; terrain correction (SRTM 30 m DEM); 10*log10 dB; ' +
+                       'no radiometric terrain flattening',
     speckle_filter: 'none',
     crs: CRS,
     crs_transform: crsTransform.join(','),

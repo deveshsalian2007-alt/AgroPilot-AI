@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Optional
@@ -47,6 +48,7 @@ class BandInfo:
     count: int
     nodata: Optional[float]
     resolution: tuple[float, float]
+    description: Optional[str] = None  # GEE writes the band name ('VV' / 'VH') here
 
 
 @dataclass
@@ -121,6 +123,7 @@ def _band_info(path: str | Path) -> tuple[BandInfo, np.ndarray]:
             count=src.count,
             nodata=src.nodata,
             resolution=(abs(src.transform.a), abs(src.transform.e)),
+            description=src.descriptions[0] if src.descriptions else None,
         )
         arr = src.read(1).astype(np.float64)
         if src.nodata is not None and np.isfinite(src.nodata):
@@ -161,6 +164,107 @@ def _check_db(name: str, arr: np.ndarray, rep: ValidationReport, expected_median
     lo, hi = expected_median
     if not lo <= med <= hi:
         rep.warnings.append(f"{name}: median {med:.2f} dB is outside the usual {lo}..{hi} dB for land/water scenes.")
+
+
+def _name_tokens(path: str | Path) -> dict[str, Optional[str]]:
+    """Role / polarisation / YYYYMMDD parsed from a GEE export name such as ``latest_VV_20261121.tif``."""
+    toks = Path(path).stem.split("_")
+    return {
+        "role": next((t.lower() for t in toks if t.lower() in ("latest", "previous")), None),
+        "polarisation": next((t for t in toks if t in ("VV", "VH")), None),
+        "date": next((t for t in toks if re.fullmatch(r"(19|20)\d{6}", t)), None),
+    }
+
+
+def _iso_day(value: Any) -> Optional[str]:
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(value or ""))
+    return "".join(m.groups()) if m else None
+
+
+def _product_day(product_id: Any) -> Optional[str]:
+    m = re.search(r"_(\d{8})T\d{6}_", str(product_id or ""))
+    return m.group(1) if m else None
+
+
+def check_acquisition_consistency(vv: BandInfo, vh: BandInfo, metadata: dict[str, Any],
+                                  rep: ValidationReport) -> None:
+    """VV and VH must come from the same acquisition, and match the metadata's date and role.
+
+    Uses what an Earth Engine export actually carries: the role/band/date in the
+    file name, the band description, and the metadata acquisition_start/product_id.
+    """
+    names = {"VV": _name_tokens(vv.path), "VH": _name_tokens(vh.path)}
+    for expected, inf in (("VV", vv), ("VH", vh)):
+        pol = names[expected]["polarisation"]
+        if pol and pol != expected:
+            rep.error(f"File passed as {expected} is named {Path(inf.path).name!r} ({pol}); VV/VH look swapped.")
+        desc = (inf.description or "").split()
+        if desc and desc[0].upper() in ("VV", "VH") and desc[0].upper() != expected:
+            rep.error(f"File passed as {expected} has band description {inf.description!r}; VV/VH look swapped.")
+
+    dv, dh = names["VV"]["date"], names["VH"]["date"]
+    if dv and dh and dv != dh:
+        rep.error(f"VV/VH file-name dates differ ({dv} vs {dh}): they are from different acquisitions.")
+    elif not (dv and dh):
+        rep.warnings.append("Acquisition date missing from the VV and/or VH file name; date pairing not verified.")
+    rv, rh = names["VV"]["role"], names["VH"]["role"]
+    if rv and rh and rv != rh:
+        rep.error(f"VV/VH file-name roles differ ({rv} vs {rh}).")
+
+    acq_day = _iso_day(metadata.get("acquisition_start"))
+    pid_day = _product_day(metadata.get("product_id"))
+    if acq_day and pid_day and acq_day != pid_day:
+        rep.error(f"Metadata acquisition_start ({acq_day}) does not match the product ID date ({pid_day}).")
+    for band, d in (("VV", dv), ("VH", dh)):
+        if d and acq_day and d != acq_day:
+            rep.error(f"{band} file-name date {d} does not match metadata acquisition_start {acq_day}.")
+    md_role = str(metadata.get("role", "")).lower() or None
+    for band, r in (("VV", rv), ("VH", rh)):
+        if r and md_role and r != md_role:
+            rep.error(f"{band} file-name role {r!r} does not match metadata role {md_role!r}.")
+    rep.info["acquisition_consistency"] = {
+        "file_dates": {"VV": dv, "VH": dh}, "file_roles": {"VV": rv, "VH": rh},
+        "band_descriptions": {"VV": vv.description, "VH": vh.description},
+        "metadata_acquisition_day": acq_day, "product_id_day": pid_day, "metadata_role": md_role,
+    }
+
+
+def check_metadata_grid(info: BandInfo, metadata: dict[str, Any], rep: ValidationReport) -> None:
+    """Metadata CRS / crs_transform / nodata must describe the raster actually delivered."""
+    out: dict[str, Any] = {}
+    md_crs = metadata.get("crs")
+    if md_crs and info.crs:
+        try:
+            same = rasterio.crs.CRS.from_user_input(md_crs) == rasterio.crs.CRS.from_string(info.crs)
+            out["crs_match"] = same
+            if not same:
+                rep.error(f"Metadata CRS {md_crs} differs from raster CRS {info.crs}.")
+        except rasterio.errors.CRSError:
+            rep.warnings.append(f"Metadata CRS {md_crs!r} could not be parsed; not cross-checked.")
+    elif not md_crs:
+        rep.warnings.append("Metadata has no 'crs'; raster CRS not cross-checked.")
+    md_tr = metadata.get("crs_transform")
+    if md_tr:
+        try:
+            vals = [float(x) for x in str(md_tr).strip("[]() ").split(",")]
+            if len(vals) != 6:
+                raise ValueError
+            same = bool(np.allclose(vals, info.transform, atol=1e-6))
+            out["transform_match"] = same
+            if not same:
+                rep.error(f"Metadata crs_transform {vals} differs from raster transform {list(info.transform)}.")
+        except ValueError:
+            rep.warnings.append(f"Metadata crs_transform {md_tr!r} is not 6 numbers; not cross-checked.")
+    else:
+        rep.warnings.append("Metadata has no 'crs_transform'; raster grid not cross-checked.")
+    md_nd = metadata.get("nodata")
+    if md_nd not in (None, "") and info.nodata is not None:
+        try:
+            if float(md_nd) != float(info.nodata):
+                rep.warnings.append(f"Metadata nodata {md_nd} differs from raster nodata {info.nodata}.")
+        except ValueError:
+            pass
+    rep.info["metadata_grid_check"] = out
 
 
 def validate_pair(vv_path: str | Path, vh_path: str | Path, metadata: Optional[dict[str, Any]] = None,
@@ -208,7 +312,9 @@ def validate_pair(vv_path: str | Path, vh_path: str | Path, metadata: Optional[d
             rep.warnings.append("VV and VH valid-pixel masks differ; only pixels valid in both are used.")
 
     md = metadata or {}
+    check_acquisition_consistency(vv_info, vh_info, md, rep)
     if md:
+        check_metadata_grid(vv_info, md, rep)
         if str(md.get("backscatter", md.get("backscatter_coefficient", "sigma0"))).lower() != "sigma0":
             rep.error(f"Metadata says backscatter {md.get('backscatter')!r}; the ML model needs sigma0.")
         if str(md.get("units", "dB")).lower() != "db":
@@ -222,7 +328,7 @@ def validate_pair(vv_path: str | Path, vh_path: str | Path, metadata: Optional[d
         rep.warnings.append("No acquisition metadata supplied; product ID, date and orbit cannot be verified.")
 
     valid = np.isfinite(vv) & np.isfinite(vh)
-    rep.info = {
+    rep.info.update({
         "crs": vv_info.crs,
         "transform": list(vv_info.transform),
         "width": vv_info.width,
@@ -233,7 +339,7 @@ def validate_pair(vv_path: str | Path, vh_path: str | Path, metadata: Optional[d
         "valid_pixel_percent": round(100.0 * float(valid.mean()), 2),
         "vv_db": _stats(vv),
         "vh_db": _stats(vh),
-    }
+    })
     return rep, vv.astype(np.float32), vh.astype(np.float32), vv_info
 
 

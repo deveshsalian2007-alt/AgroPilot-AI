@@ -5,8 +5,10 @@
 
 Verifies: single-band float rasters; identical CRS, transform and size; projected
 CRS with ~10 m pixels; values are Sigma0 in dB (not linear, not double-logged);
-NoData handling; VV/VH not swapped; metadata says sigma0 / dB / VV+VH / no speckle
-filter. Exit code 0 = OK for the adapter, 1 = do not use.
+NoData handling; VV/VH not swapped (values, file names, band descriptions); VV and
+VH file-name dates/roles agree with each other and with the metadata acquisition date,
+product ID and role; metadata CRS / crs_transform match the actual raster; metadata
+says sigma0 / dB / VV+VH / no speckle filter. Exit code 0 = OK for the adapter, 1 = do not use.
 """
 
 from __future__ import annotations
