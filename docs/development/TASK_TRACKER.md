@@ -28,6 +28,15 @@ Statuses: TODO / IN_PROGRESS / BLOCKED / DONE. Do not mark DONE without evidence
 - [x] Return evidence using agreed schema. (Validated by the real agents-devesh validator and pipeline in tests)
 - [x] Map outputs for frontend: PNG overlays + Leaflet bounds + GeoTIFFs.
 - [x] Secret-scanning hooks, CI workflow and hardened `.gitignore`.
+- [x] Export real Sentinel-1 VV/VH Sigma0 dB from GEE and validate both pairs (2026-11-30; validator exit 0, all cross-checks match).
+- [x] Threshold field analysis on real S1 pairs (2026-11-30; demo field only: NO_SURFACE_WATER_DETECTED both dates, COMPARED, NO_CLEAR_CHANGE).
+- [x] Validator: file-name date/role/polarisation vs metadata, metadata CRS/transform vs raster; GEE `FIELD_VERIFIED` export guard (tested).
+- [ ] Visually verify or redraw the demo field polygon, then re-export with `FIELD_VERIFIED = true`.
+- [x] Rerun field analysis with Devesh's real ML outputs, both dates (2026-11-30; demo field; ML EXPERIMENTAL: field 54 px on 09 Nov, 3 px on 21 Nov; threshold 0 px both dates; no ground truth).
+- [x] ML acceptance safeguards: same acquisition and grid, adapter status, `--prev-ml-result` with same checkpoint and threshold, experimental + chip/field labels (`ml_integration.py`, 23 new tests).
+- [ ] Ground truth or independent check for the Cauvery delta before ML output is shown to farmers.
+- [ ] Agree `result.json` -> `evidence.flood_analysis` mapping with Members 1 and 3.
+- [ ] Design and implement dynamic field retrieval (any drawn polygon; S1 + S2): architecture proposed 2026-11-30.
 
 ## Member 3 — AI and Agents
 - [x] Inspect existing `agents-devesh/` code and dependencies.

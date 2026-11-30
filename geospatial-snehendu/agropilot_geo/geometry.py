@@ -83,6 +83,44 @@ def _extract_polygon(geometry: Any) -> dict[str, Any]:
     return geometry
 
 
+def declared_crs(geojson: Any) -> str | None:
+    """CRS named by a legacy GeoJSON ``crs`` member (e.g. EPSG:32644), if any."""
+    if not isinstance(geojson, dict):
+        return None
+    crs = geojson.get("crs")
+    if isinstance(crs, dict):
+        name = (crs.get("properties") or {}).get("name")
+        if isinstance(name, str) and name:
+            if "CRS84" in name.upper():
+                return "EPSG:4326"
+            if "EPSG" in name.upper():
+                return "EPSG:" + name.replace("::", ":").split(":")[-1]
+            return name
+    return None
+
+
+def to_wgs84(geometry: Any, source_crs: str | None = None) -> dict[str, Any]:
+    """Reproject a field polygon to WGS84 lon/lat.
+
+    The CRS comes from ``source_crs``, else the legacy GeoJSON ``crs`` member,
+    else RFC 7946 WGS84 is assumed. Projected input (e.g. UTM metres) is
+    detected by coordinate magnitude and rejected if no CRS was declared.
+    """
+    polygon = _extract_polygon(geometry)
+    crs = source_crs or declared_crs(geometry) or (declared_crs(geometry.get("geometry"))
+                                                  if isinstance(geometry, dict) else None)
+    if crs and crs.upper() not in ("EPSG:4326", "OGC:CRS84"):
+        try:
+            return transform_geom(crs, "EPSG:4326", polygon)
+        except Exception as exc:  # noqa: BLE001 - pyproj/GDAL raise various types
+            raise GeometryError(f"Could not reproject field polygon from {crs}: {exc}") from exc
+    xs = [abs(c[0]) for ring in polygon.get("coordinates", []) for c in ring]
+    ys = [abs(c[1]) for ring in polygon.get("coordinates", []) for c in ring]
+    if xs and (max(xs) > 180 or max(ys) > 90):
+        raise GeometryError("Field coordinates look projected (metres); pass the source CRS, e.g. EPSG:32644.")
+    return polygon
+
+
 def utm_crs_for(lon: float, lat: float) -> str:
     zone = int(math.floor((lon + 180.0) / 6.0)) % 60 + 1
     return f"EPSG:{(32600 if lat >= 0 else 32700) + zone}"
