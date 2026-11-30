@@ -35,8 +35,17 @@ async def api_error_handler(_: Request, exc: ApiError):
 
 @app.exception_handler(RequestValidationError)
 async def validation_handler(_: Request, exc: RequestValidationError):
-    details = [f"{'.'.join(str(p) for p in e['loc'])}: {e['msg']}" for e in exc.errors()]
-    return _error(422, "INVALID_REQUEST", "The request body is not valid.", details)
+    return _error(422, "INVALID_REQUEST", "The request body is not valid.",
+                  [_detail(e) for e in exc.errors()])
+
+
+def _detail(e) -> str:
+    """'body.analysis_period: <message>'. Our own ValueErrors are shown without
+    pydantic's 'Value error, ' prefix so the frontend can display them as-is."""
+    msg = e["msg"]
+    if e.get("type") == "value_error" and "error" in e.get("ctx", {}):
+        msg = str(e["ctx"]["error"])
+    return f"{'.'.join(str(p) for p in e['loc'])}: {msg}"
 
 
 @app.exception_handler(Exception)

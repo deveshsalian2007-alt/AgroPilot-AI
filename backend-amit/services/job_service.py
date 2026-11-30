@@ -13,7 +13,7 @@ from typing import Any, Dict
 from database.job_store import store
 from models.errors import ApiError
 from models.requests import AnalyzeRequest
-from services import agent_service, evidence_service, geometry_service
+from services import agent_service, evidence_service, geometry_service, result_builder, s1_result_service
 
 log = logging.getLogger("agropilot.jobs")
 
@@ -48,6 +48,14 @@ def run_analysis(request: AnalyzeRequest) -> Dict[str, Any]:
         "agent_results": None,
         "outputs": {},      # later: S3 keys of NDVI/flood map images
         "error": None,
+        "stage": "GEOSPATIAL_ANALYSIS",
+        "stages": [],
+        "updated_at": _now(),
+        "analysis": None,   # separate vegetation / gamma0 / sigma0 / ML sections (result_builder)
+        "maps": [],
+        "map_files": {},    # internal: map id -> file under S1_RESULTS_DIR; never returned
+        "data_labels": None,
+        "warnings": [],
     }
     store.save(job)
     log.info("job %s created field=%s", job_id, request.field_id)
@@ -58,6 +66,17 @@ def run_analysis(request: AnalyzeRequest) -> Dict[str, Any]:
         agent_results = agent_service.run_for_languages(evidence, production_mode=production)
         job["evidence"] = evidence
         job["agent_results"] = agent_results
+
+        # Optional sources: shown beside the report, never sent to the agent, never fail the job.
+        lookup = _find_s1(request)
+        try:
+            built = result_builder.build(job_id, evidence, lookup)
+        except Exception:  # noqa: BLE001 - a malformed S1 file: drop it, keep the analysis
+            log.exception("job %s: could not use the S1 result", job_id)
+            lookup = s1_result_service.S1Lookup(enabled=True, reason="The Sentinel-1 sigma0 result could not be read.")
+            built = result_builder.build(job_id, evidence, lookup)
+        job.update({k: built[k] for k in ("analysis", "maps", "map_files", "data_labels", "warnings")})
+        job["stages"] = _stages(evidence, lookup, built, chosen_status=agent_results[request.language]["status"])
 
         chosen = agent_results[request.language]
         if chosen["status"] == "FAILED":
@@ -72,7 +91,43 @@ def run_analysis(request: AnalyzeRequest) -> Dict[str, Any]:
         job["status"] = "FAILED"
         job["error"] = {"code": "INTERNAL_ERROR", "message": "Analysis failed unexpectedly.", "details": []}
 
-    job["completed_at"] = _now()
+    job["completed_at"] = job["updated_at"] = _now()
+    job["stage"] = "DONE" if job["status"] != "FAILED" else "FAILED"
     store.save(job)
     log.info("job %s finished status=%s", job_id, job["status"])
     return job
+
+
+def _find_s1(request: AnalyzeRequest) -> s1_result_service.S1Lookup:
+    period = request.analysis_period
+    try:
+        return s1_result_service.find_for_field(request.geometry.coordinates,
+                                                (period.start, period.end) if period else None)
+    except Exception:  # noqa: BLE001 - an optional source must never fail the job
+        log.exception("S1 lookup failed")
+        return s1_result_service.S1Lookup(enabled=True, reason="Sentinel-1 sigma0 results could not be read.")
+
+
+def _stages(evidence, lookup, built, chosen_status: str):
+    """What happened to each source, for the frontend progress list."""
+    water = built["analysis"]["water"]
+    weather = (evidence.get("weather") or {}).get("status")
+    if os.getenv("WEATHER_ENABLED", "true").lower() != "true":
+        weather_outcome = "SKIPPED"
+    else:
+        weather_outcome = "UNAVAILABLE" if weather in (None, "UNAVAILABLE") else "DONE"
+
+    def s1_outcome(section):
+        if not lookup.enabled:
+            return "SKIPPED"
+        return "DONE" if section["available"] else "UNAVAILABLE"
+
+    return [
+        {"stage": "GEOSPATIAL_ANALYSIS", "outcome": "DONE", "data_provenance": built["data_labels"]["vegetation"]},
+        {"stage": "WEATHER", "outcome": weather_outcome},
+        {"stage": "S1_SIGMA0_THRESHOLD", "outcome": s1_outcome(water["sigma0_threshold"]),
+         "reason": water["sigma0_threshold"].get("reason")},
+        {"stage": "ML_SURFACE_WATER", "outcome": s1_outcome(water["ml_surface_water"]),
+         "reason": water["ml_surface_water"].get("reason"), "experimental": True},
+        {"stage": "REPORT", "outcome": "FAILED" if chosen_status == "FAILED" else "DONE"},
+    ]

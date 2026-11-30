@@ -50,7 +50,9 @@ class TestApi(unittest.TestCase):
         self.assertEqual(r.json()["status"], "COMPLETED")
 
         s = self.client.get(f"/api/analyze/{job_id}")
-        self.assertEqual(s.json(), {"job_id": job_id, "status": "COMPLETED"})
+        self.assertEqual({k: s.json()[k] for k in ("job_id", "status")}, {"job_id": job_id, "status": "COMPLETED"})
+        self.assertEqual(s.json()["stage"], "DONE")   # additive fields for the frontend progress list
+        self.assertIn("updated_at", s.json())
 
         res = self.client.get(f"/api/results/{job_id}").json()
         self.assertEqual(res["job_status"], "COMPLETED")

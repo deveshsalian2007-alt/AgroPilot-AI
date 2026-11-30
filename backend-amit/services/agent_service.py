@@ -21,6 +21,31 @@ else:
     raise ImportError("agents-devesh folder not found; checked: " + ", ".join(map(str, _CANDIDATES)))
 
 from orchestrator.pipeline import run_agent_pipeline  # noqa: E402
+from tools.input_validator import SYNTHETIC_DATA_NOTICE, detect_synthetic_markers  # noqa: E402
+
+# Confidence guard (backend side, deterministic, no LLM).
+# The agent's compute_confidence() rates HIGH/MEDIUM from imagery quality, NDVI count and
+# weather, but does not consider that the evidence itself is SYNTHETIC test data. A report
+# built on synthetic NDVI / gamma0 must not read as a confident satellite assessment, so the
+# backend caps it at LOW and rewords the headline. The agent's own value is kept in
+# 'confidence_adjustment'. Remove this once agents-devesh applies the same rule itself.
+_CAPPED = {"HIGH", "MEDIUM"}
+_SYNTHETIC_SUMMARY = {
+    "en": ("Low-confidence DEMO report for {crop}: the vegetation (NDVI) and flood-screening inputs are synthetic "
+           "test data, not real satellite observations of this field. Do not use it for management decisions; "
+           "check the field directly."),
+    "ta": ("{crop} பற்றிய குறைந்த நம்பகத்தன்மை கொண்ட மாதிரி அறிக்கை: இது சோதனைத் தரவை அடிப்படையாகக் கொண்டது, "
+           "இந்த வயலின் உண்மையான செயற்கைக்கோள் அவதானிப்புகள் அல்ல. வயலை நேரில் ஆய்வு செய்யவும்."),
+}
+
+
+# The backend owns the weather step: evidence_service fetches Open-Meteo ONCE per job.
+# run_agent_pipeline re-fetches weather itself when weather is UNAVAILABLE and
+# 'field_location' is present (the geospatial engine adds it). Called once per language,
+# that would mean up to 3 fetches per job when Open-Meteo is down. 'field_location' is
+# used by the agent only for that fallback, so it is left out of the agent's copy.
+# The stored job evidence keeps it.
+_BACKEND_OWNED_KEYS = ("field_location",)
 
 
 def run_for_languages(evidence: Dict[str, Any], languages: Iterable[str] = ("en", "ta"),
@@ -29,8 +54,29 @@ def run_for_languages(evidence: Dict[str, Any], languages: Iterable[str] = ("en"
 
     Returns {"en": AgentResult.to_dict(), "ta": AgentResult.to_dict()} untouched.
     """
+    agent_evidence = {k: v for k, v in evidence.items() if k not in _BACKEND_OWNED_KEYS}
     results: Dict[str, Dict[str, Any]] = {}
     for lang in languages:
-        payload = {**evidence, "language": lang}   # copy; do not change the original
-        results[lang] = run_agent_pipeline(payload, production_mode=production_mode).to_dict()
+        payload = {**agent_evidence, "language": lang}   # copy; do not change the original
+        results[lang] = _cap_synthetic_confidence(
+            run_agent_pipeline(payload, production_mode=production_mode).to_dict(), agent_evidence, lang)
     return results
+
+
+def _cap_synthetic_confidence(result: Dict[str, Any], evidence: Dict[str, Any], lang: str) -> Dict[str, Any]:
+    report = result.get("report")
+    synthetic = (SYNTHETIC_DATA_NOTICE in (result.get("validation_warnings") or [])
+                 or bool(detect_synthetic_markers(evidence)))
+    if not report or not synthetic or report.get("confidence") not in _CAPPED:
+        return result
+    original = report["confidence"]
+    report["confidence"] = "LOW"
+    report["summary"] = _SYNTHETIC_SUMMARY.get(lang, _SYNTHETIC_SUMMARY["en"]).format(crop=evidence.get("crop") or "the crop")
+    if SYNTHETIC_DATA_NOTICE not in report.get("limitations", []):
+        report.setdefault("limitations", []).append(SYNTHETIC_DATA_NOTICE)
+    result["confidence_adjustment"] = {
+        "agent_confidence": original, "reported_confidence": "LOW",
+        "reason": "Evidence contains synthetic test data (NDVI / gamma0 flood screening are not real observations).",
+        "applied_by": "backend",
+    }
+    return result
